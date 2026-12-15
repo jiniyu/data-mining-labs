@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+jieba
+wordcloud
+# 可选：pgmpy（贝叶斯网络）、tensorflow（LSTM）、scipy
