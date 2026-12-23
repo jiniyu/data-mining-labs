@@ -1,0 +1,6 @@
+# 已验证版本组合（Python 3.13 / macOS arm64），随机森林流程实测通过。
+pandas==3.0.6
+numpy==2.5.3
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
