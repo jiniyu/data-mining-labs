@@ -1,0 +1,7 @@
+# 已验证版本组合（Python 3.13 / macOS arm64），10 个绘图脚本实测通过。
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.6
+seaborn==0.13.2
+wordcloud==1.9.6
+jieba==0.42.1
