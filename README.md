@@ -1,23 +1,50 @@
-# 数据挖掘实验合集（6 个算法主题）
+# jiniyu · 机器学习项目合集
 
-覆盖决策树 / 随机森林、KMeans 与层次聚类、朴素贝叶斯与贝叶斯网络、BP 神经网络与 LSTM、文本预处理与文本挖掘、租房决策回归六个实验。每个实验都保留「课程代码修改版 + 运行脚本 + 实验报告内容 + 报告生成脚本」四层结构，适合作为数据挖掘算法对照学习的材料。
+> **统一维护入口**：本仓库收拢了 13 个项目——原有的 6 个数据挖掘实验，以及另外 12 个项目的文档与依赖清单（按 `projects/<项目名>/` 存放）。
+> 两个重点建模项目保持独立仓库：[review-helpfulness-modeling](https://github.com/jiniyu/review-helpfulness-modeling)、[metro-passenger-flow-forecast](https://github.com/jiniyu/metro-passenger-flow-forecast)。
+> 全部 15 个仓库的分类索引见 [PORTFOLIO.md](PORTFOLIO.md)。
 
 ## 目录结构
 
 ```
-├── src/<实验>/run_*.py          # 各实验运行脚本
-├── src/<实验>/code/*.py         # 课程代码修改版
-├── data/sample/<实验>/          # 各实验配套数据集
-├── docs/<实验>/                 # 实验报告内容与报告生成脚本
-├── results/<实验>/              # 预生成结果表
-└── requirements.txt
+├── src/<实验>/                # 原有 6 个数据挖掘实验（完整代码 + 数据 + 文档）
+├── projects/<项目名>/         # 收拢进来的 12 个项目（README + requirements；完整源码见各原仓库）
+├── data/sample/<实验>/         # 原有实验配套数据
+├── docs/<实验>/                # 原有实验报告内容
+├── results/<实验>/             # 原有实验预生成结果
+└── requirements.txt            # 原有 6 个实验的依赖
 ```
+
+## 收拢的项目（projects/）
+
+| 项目 | 说明 | 原仓库 |
+|---|---|---|
+| [loan-default-prediction](projects/loan-default-prediction/README.md) | 贷款违约预测：四模型 + SHAP + 阈值/ROC-KS | [GitHub](https://github.com/jiniyu/loan-default-prediction) |
+| [telco-churn-prediction](projects/telco-churn-prediction/README.md) | 电信客户流失：CRISP-DM 全流程 | [GitHub](https://github.com/jiniyu/telco-churn-prediction) |
+| [user-segmentation-lab](projects/user-segmentation-lab/README.md) | 用户行为分群：KMeans 画像 | [GitHub](https://github.com/jiniyu/user-segmentation-lab) |
+| [rf-user-interest-classification](projects/rf-user-interest-classification/README.md) | 随机森林用户兴趣分类（合成数据） | [GitHub](https://github.com/jiniyu/rf-user-interest-classification) |
+| [social-posting-time-optimization](projects/social-posting-time-optimization/README.md) | 发布时间优化：时序划分 + 滚动回测 + Prophet | [GitHub](https://github.com/jiniyu/social-posting-time-optimization) |
+| [hotel-review-mining](projects/hotel-review-mining/README.md) | 酒店评论挖掘：EDA / Apriori / Jaccard | [GitHub](https://github.com/jiniyu/hotel-review-mining) |
+| [douyin-youth-emotion-analysis](projects/douyin-youth-emotion-analysis/README.md) | 抖音年轻人情绪聚合分析（展示型） | [GitHub](https://github.com/jiniyu/douyin-youth-emotion-analysis) |
+| [bike-sales-dashboard](projects/bike-sales-dashboard/README.md) | ECharts 经营数据大屏 | [GitHub](https://github.com/jiniyu/bike-sales-dashboard) |
+| [data-viz-gallery](projects/data-viz-gallery/README.md) | 10 类 Matplotlib 图表 | [GitHub](https://github.com/jiniyu/data-viz-gallery) |
+| [steam-review-crawler](projects/steam-review-crawler/README.md) | Steam 评论采集 Skill（22/26 列） | [GitHub](https://github.com/jiniyu/steam-review-crawler) |
+| [deckkit-slides](projects/deckkit-slides/README.md) | 参数化学术汇报版式内核 | [GitHub](https://github.com/jiniyu/deckkit-slides) |
+| [leakage-audit](projects/leakage-audit/README.md) | 时间/分组泄漏审计器 | [GitHub](https://github.com/jiniyu/leakage-audit) |
+
+> `projects/<项目名>/` 下保留完整 README 与 `requirements.txt`（含复现说明、字段表、运行命令）；完整源码、图表与数据集仍在各自原仓库，点「原仓库」即可获取，避免 80+ MB 数据重复入库。
+
+---
+
+# 数据挖掘实验合集（6 个算法主题）
+
+覆盖决策树 / 随机森林、KMeans 与层次聚类、朴素贝叶斯与贝叶斯网络、BP 神经网络与 LSTM、文本预处理与文本挖掘、租房决策回归六个实验。每个实验都保留「课程代码修改版 + 运行脚本 + 实验报告内容 + 报告生成脚本」四层结构，适合作为数据挖掘算法对照学习的材料。
 
 ## 练习数据 · 查看 / 下载
 
 每个实验的数据放在 `data/sample/<实验名>/` 下，脚本以相对脚本位置推导实验根目录。数据均为公开数据集或课程示例数据：广告点击、幸福度调查、信贷记录、聚类示例、古诗与影评、糖尿病、股票行情、新闻语料、餐饮评论、租房房源。**`comment.csv` 中的手机号已脱敏。**
 
-> 随仓库附带的数据均已脱敏、合成或来自公开数据集，不含个人身份信息、密钥或隐私内容。字段字典、数据来源与许可见 [`docs/DATA.md`](docs/DATA.md)。
+> 随仓库附带的数据均已脱敏、合成或来自公开数据集，不含任何个人身份信息、密钥或隐私内容。字段字典、数据来源与许可见 [`docs/DATA.md`](docs/DATA.md)。
 
 ## 运行 / 使用
 
