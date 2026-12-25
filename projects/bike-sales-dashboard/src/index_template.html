@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自行车销售经营数据大屏</title>
+<script src="assets/echarts.min.js"></script>
+<script>
+if (!window.echarts) {
+  document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"><\/script>');
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#050b1f; --panel:rgba(16,32,66,.55); --line:rgba(64,158,255,.25);
+    --cyan:#00e5ff; --blue:#2f8cff; --gold:#ffd166; --green:#3ddc97; --red:#ff5d6c;
+    --txt:#cfe3ff; --sub:#7fa8d9;
+  }
+  html,body{ height:100%; }
+  body{
+    background:radial-gradient(ellipse at 50% -10%,#0d2350 0%,#050b1f 60%,#02050f 100%);
+    color:var(--txt); font-family:"Microsoft YaHei","PingFang SC",sans-serif; overflow:hidden;
+  }
+  /* 背景网格 */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.18;
+    background-image:linear-gradient(rgba(94,165,255,.25) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(94,165,255,.25) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  .screen{ height:100vh; display:flex; flex-direction:column; padding:14px 22px 18px; position:relative; z-index:1; }
+
+  /* 顶栏 */
+  header{ position:relative; height:66px; flex:none; display:flex; align-items:center; justify-content:center; }
+  header .title{
+    font-size:30px; font-weight:800; letter-spacing:5px;
+    background:linear-gradient(180deg,#eaf6ff,#5ec8ff 60%,#2f8cff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 24px rgba(47,140,255,.35);
+  }
+  header .en{ position:absolute; top:46px; font-size:11px; letter-spacing:6px; color:#5a86c4; text-transform:uppercase; }
+  header .deco{ position:absolute; top:30px; width:32%; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); }
+  header .deco.l{ left:2%; } header .deco.r{ right:2%; }
+  .clock{ position:absolute; right:6px; top:8px; text-align:right; font-size:13px; color:var(--sub); line-height:1.6; }
+  .clock b{ color:var(--cyan); font-size:16px; font-variant-numeric:tabular-nums; }
+
+  /* KPI */
+  .kpis{ flex:none; display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin:8px 0 14px; }
+  .kpi{
+    position:relative; height:92px; padding:14px 18px; overflow:hidden;
+    background:linear-gradient(135deg,rgba(23,52,104,.75),rgba(10,24,54,.6));
+    border:1px solid var(--line); border-radius:8px;
+  }
+  .kpi::after{ content:""; position:absolute; left:0; top:0; width:3px; height:100%; background:linear-gradient(180deg,var(--cyan),var(--blue)); }
+  .kpi .label{ font-size:13px; color:var(--sub); letter-spacing:1px; }
+  .kpi .val{ font-size:27px; font-weight:800; margin-top:6px; font-variant-numeric:tabular-nums; color:#fff;
+             text-shadow:0 0 16px rgba(0,229,255,.35); }
+  .kpi .val small{ font-size:13px; font-weight:500; color:var(--sub); margin-left:3px; }
+  .kpi .tag{ position:absolute; right:12px; top:12px; font-size:11px; color:var(--green); }
+  .kpi:nth-child(3)::after{ background:linear-gradient(180deg,var(--gold),#ff9f43); }
+  .kpi:nth-child(4)::after{ background:linear-gradient(180deg,var(--green),#1f9d6b); }
+  .kpi:nth-child(6)::after{ background:linear-gradient(180deg,var(--red),#c9414f); }
+
+  /* 主体布局 */
+  .grid{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1.05fr 1fr 1fr; gap:12px; }
+  .panel{
+    position:relative; min-height:0; background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:10px 14px 8px; display:flex; flex-direction:column;
+    box-shadow:inset 0 0 30px rgba(20,70,150,.12);
+  }
+  .panel::before,.panel::after{ content:""; position:absolute; width:12px; height:12px; border-color:var(--cyan); opacity:.7; }
+  .panel::before{ left:-1px; top:-1px; border-left:2px solid; border-top:2px solid; }
+  .panel::after{ right:-1px; bottom:-1px; border-right:2px solid; border-bottom:2px solid; }
+  .panel h3{ font-size:15px; font-weight:600; color:#dcecff; letter-spacing:1px; padding-left:12px; position:relative; flex:none; }
+  .panel h3::before{ content:""; position:absolute; left:0; top:3px; width:4px; height:14px; background:linear-gradient(180deg,var(--cyan),var(--blue)); border-radius:2px; }
+  .panel h3 span{ font-size:11px; color:var(--sub); font-weight:400; margin-left:8px; letter-spacing:0; }
+  .chart{ flex:1; min-height:0; width:100%; }
+  .wide2{ grid-column:span 2; }
+
+  footer{ flex:none; text-align:center; font-size:11px; color:#456496; padding-top:8px; letter-spacing:1px; }
+  .note{ position:absolute; left:22px; bottom:16px; font-size:11px; color:#3d5c8c; z-index:2; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header>
+    <div class="deco l"></div><div class="deco r"></div>
+    <div class="title">自行车销售经营数据大屏</div>
+    <div class="en">Bicycle Sales Analytics Dashboard</div>
+    <div class="clock"><div id="date"></div><b id="time"></b></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="panel wide2">
+      <h3>年度营收与利润趋势 <span>2011—2016</span></h3>
+      <div class="chart" id="c_year"></div>
+    </div>
+    <div class="panel">
+      <h3>产品类别营收占比</h3>
+      <div class="chart" id="c_cat"></div>
+    </div>
+
+    <div class="panel">
+      <h3>月度营收分布 <span>跨年累计</span></h3>
+      <div class="chart" id="c_month"></div>
+    </div>
+    <div class="panel">
+      <h3>各国营收排行</h3>
+      <div class="chart" id="c_country"></div>
+    </div>
+    <div class="panel">
+      <h3>客户年龄段营收结构</h3>
+      <div class="chart" id="c_age"></div>
+    </div>
+
+    <div class="panel">
+      <h3>各季度营收趋势</h3>
+      <div class="chart" id="c_quarter"></div>
+    </div>
+    <div class="panel">
+      <h3>各国家 · 产品类别营收堆叠</h3>
+      <div class="chart" id="c_stack"></div>
+    </div>
+    <div class="panel">
+      <h3>热销单品 Top10 <span>按营收</span></h3>
+      <div class="chart" id="c_product"></div>
+    </div>
+  </div>
+
+  <footer>数据来源：Bike Sales in Europe（Kaggle 公开数据集） ｜ 共 <span id="footOrders"></span> 笔订单 ｜ ECharts 可视化</footer>
+  <div class="note">数据覆盖 <span id="footYears"></span> 年</div>
+</div>
+
+<script>
+const DATA = __DATA_JSON__;
+const C = {cyan:'#00e5ff',blue:'#2f8cff',gold:'#ffd166',green:'#3ddc97',red:'#ff5d6c',purple:'#9b8cff'};
+const TXT='#cfe3ff', SUB='#7fa8d9', AXIS='rgba(127,168,217,.35)';
+const fmtWan = v => (v/10000).toFixed(0);           // 万元
+const fmtMoney = v => v>=1e8 ? (v/1e8).toFixed(2)+'亿' : fmtWan(v)+'万';
+
+/* 时钟 */
+function tick(){
+  const d=new Date();
+  const wk=['日','一','二','三','四','五','六'][d.getDay()];
+  document.getElementById('date').textContent=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} 星期${wk}`;
+  document.getElementById('time').textContent=d.toLocaleTimeString('zh-CN',{hour12:false});
+}
+tick(); setInterval(tick,1000);
+
+/* KPI */
+const k=DATA.kpi;
+const kpiList=[
+  {label:'累计营收',val:fmtMoney(k.totalRevenue),unit:'元',tag:'Revenue',color:C.cyan},
+  {label:'累计利润',val:fmtMoney(k.totalProfit),unit:'元',tag:'Profit',color:C.green},
+  {label:'订单总量',val:k.orderCount.toLocaleString(),unit:'笔',tag:'Orders',color:C.gold},
+  {label:'销售件数',val:(k.totalQty/10000).toFixed(1),unit:'万件',tag:'Quantity',color:C.green},
+  {label:'平均利润率',val:k.profitMargin,unit:'%',tag:'Margin',color:C.cyan},
+  {label:'平均客单价',val:k.avgOrderValue.toLocaleString(),unit:'元',tag:'AOV',color:C.red},
+];
+document.getElementById('kpis').innerHTML=kpiList.map(x=>
+  `<div class="kpi"><div class="label">${x.label}</div><div class="val" style="color:${x.color}">${x.val}<small>${x.unit}</small></div><div class="tag">${x.tag}</div></div>`
+).join('');
+document.getElementById('footOrders').textContent=k.orderCount.toLocaleString();
+document.getElementById('footYears').textContent=k.yearRange;
+
+const charts=[];
+function mk(id,opt){ const c=echarts.init(document.getElementById(id)); c.setOption(opt); charts.push(c); return c; }
+const baseTip={trigger:'axis',backgroundColor:'rgba(8,20,45,.92)',borderColor:'rgba(64,158,255,.5)',textStyle:{color:TXT,fontSize:12},axisPointer:{type:'shadow',shadowStyle:{color:'rgba(80,160,255,.08)'}}};
+const gridDef={left:56,right:22,top:38,bottom:28};
+const axisBase={axisLine:{lineStyle:{color:AXIS}},axisLabel:{color:SUB,fontSize:11},splitLine:{lineStyle:{color:'rgba(127,168,217,.10)'}}};
+
+/* 1. 年度趋势 柱+线 */
+mk('c_year',{
+  tooltip:baseTip,
+  legend:{data:['营收','利润率'],right:10,top:2,textStyle:{color:SUB,fontSize:11},itemWidth:14,itemHeight:8},
+  grid:gridDef,
+  xAxis:{type:'category',data:DATA.yearly.years.map(String),...axisBase},
+  yAxis:[{type:'value',name:'万元',nameTextStyle:{color:SUB,fontSize:10},...axisBase,axisLabel:{color:SUB,fontSize:11,formatter:v=>fmtWan(v)}},
+         {type:'value',name:'利润率%',nameTextStyle:{color:SUB,fontSize:10},...axisBase,splitLine:{show:false},axisLabel:{color:SUB,fontSize:11,formatter:'{value}%'}}],
+  series:[
+    {name:'营收',type:'bar',barWidth:'42%',data:DATA.yearly.revenue,
+      itemStyle:{borderRadius:[4,4,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#2f8cff'},{offset:1,color:'rgba(47,140,255,.15)'}])}},
+    {name:'利润率',type:'line',yAxisIndex:1,smooth:true,symbol:'circle',symbolSize:8,data:DATA.yearly.profit.map((p,i)=>+(p/DATA.yearly.revenue[i]*100).toFixed(1)),
+      lineStyle:{color:C.gold,width:3,shadowColor:'rgba(255,209,102,.5)',shadowBlur:10},itemStyle:{color:C.gold,borderColor:'#fff',borderWidth:1}}
+  ]
+});
+
+/* 2. 类别饼图 */
+mk('c_cat',{
+  tooltip:{trigger:'item',backgroundColor:'rgba(8,20,45,.92)',borderColor:'rgba(64,158,255,.5)',textStyle:{color:TXT},formatter:p=>`${p.name}<br/>营收 ${fmtMoney(p.value)} 元 (${p.percent}%)`},
+  legend:{bottom:2,textStyle:{color:SUB,fontSize:11},itemWidth:12,itemHeight:8},
+  series:[{type:'pie',radius:['38%','62%'],center:['50%','46%'],avoidLabelOverlap:true,
+    itemStyle:{borderColor:'#050b1f',borderWidth:2},
+    label:{color:TXT,fontSize:11,formatter:'{b}\n{d}%'},
+    labelLine:{lineStyle:{color:AXIS}},
+    data:DATA.category.map((d,i)=>({...d,itemStyle:{color:[C.cyan,C.blue,C.gold,C.purple][i%4]}}))}]
+});
+
+/* 3. 月度趋势 */
+mk('c_month',{
+  tooltip:baseTip, grid:gridDef,
+  xAxis:{type:'category',data:DATA.monthly.months,...axisBase,axisLabel:{color:SUB,fontSize:10,interval:0}},
+  yAxis:{type:'value',name:'万元',nameTextStyle:{color:SUB,fontSize:10},...axisBase,axisLabel:{color:SUB,fontSize:11,formatter:v=>fmtWan(v)}},
+  series:[{name:'营收',type:'line',smooth:true,symbol:'none',data:DATA.monthly.revenue,
+    lineStyle:{color:C.cyan,width:3,shadowColor:'rgba(0,229,255,.5)',shadowBlur:12},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(0,229,255,.45)'},{offset:1,color:'rgba(0,229,255,.02)'}])},
+    markPoint:{symbolSize:44,data:[{type:'max',name:'峰值'}],itemStyle:{color:C.red},label:{fontSize:10}}}]
+});
+
+/* 4. 国家排行 横向 */
+const countries=[...DATA.country].reverse();
+mk('c_country',{
+  tooltip:{...baseTip,trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>`${p[0].name}<br/>营收 ${fmtMoney(p[0].value)} 元`},
+  grid:{left:96,right:52,top:10,bottom:16},
+  xAxis:{type:'value',...axisBase,axisLabel:{color:SUB,fontSize:10,formatter:v=>fmtWan(v)}},
+  yAxis:{type:'category',data:countries.map(d=>d.name),...axisBase,axisLabel:{color:TXT,fontSize:11}},
+  series:[{type:'bar',data:countries.map(d=>d.value),barWidth:'55%',
+    itemStyle:{borderRadius:[0,4,4,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'rgba(0,229,255,.25)'},{offset:1,color:C.cyan}])},
+    label:{show:true,position:'right',color:TXT,fontSize:10,formatter:p=>fmtMoney(p.value)}}]
+});
+
+/* 5. 年龄段 玫瑰图 */
+mk('c_age',{
+  tooltip:{trigger:'item',backgroundColor:'rgba(8,20,45,.92)',borderColor:'rgba(64,158,255,.5)',textStyle:{color:TXT},formatter:p=>`${p.name}<br/>${fmtMoney(p.value)} 元 (${p.percent}%)`},
+  legend:{bottom:2,textStyle:{color:SUB,fontSize:10},itemWidth:11,itemHeight:7},
+  series:[{type:'pie',radius:['18%','60%'],center:['50%','46%'],roseType:'area',
+    itemStyle:{borderRadius:4,borderColor:'#050b1f',borderWidth:1},
+    label:{color:TXT,fontSize:10},labelLine:{lineStyle:{color:AXIS}},
+    data:DATA.ageGroup.map((d,i)=>({...d,itemStyle:{color:[C.cyan,C.blue,C.gold,C.purple][i]}}))}]
+});
+
+/* 6. 季度趋势 */
+mk('c_quarter',{
+  tooltip:baseTip, grid:gridDef,
+  xAxis:{type:'category',data:DATA.quarter.labels,...axisBase,axisLabel:{color:SUB,fontSize:10,interval:1,rotate:0}},
+  yAxis:{type:'value',name:'万元',nameTextStyle:{color:SUB,fontSize:10},...axisBase,axisLabel:{color:SUB,fontSize:11,formatter:v=>fmtWan(v)}},
+  series:[{name:'营收',type:'line',smooth:true,symbol:'circle',symbolSize:5,data:DATA.quarter.revenue,
+    lineStyle:{color:C.gold,width:2.5},itemStyle:{color:C.gold},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(255,209,102,.35)'},{offset:1,color:'rgba(255,209,102,.01)'}])},
+    markLine:{symbol:'none',silent:true,lineStyle:{color:'rgba(255,93,108,.6)',type:'dashed'},data:[{type:'average',name:'均值'}]}}]
+});
+
+/* 7. 国家×类别 堆叠 */
+mk('c_stack',{
+  tooltip:{...baseTip,axisPointer:{type:'shadow'}},
+  legend:{top:2,textStyle:{color:SUB,fontSize:10},itemWidth:11,itemHeight:7},
+  grid:{left:92,right:18,top:34,bottom:16},
+  xAxis:{type:'value',...axisBase,axisLabel:{color:SUB,fontSize:10,formatter:v=>fmtWan(v)}},
+  yAxis:{type:'category',data:DATA.stack.countries,...axisBase,axisLabel:{color:TXT,fontSize:10}},
+  series:DATA.stack.series.map((s,i)=>({name:s.name,type:'bar',stack:'total',data:s.data,barWidth:'55%',
+    itemStyle:{color:[C.cyan,C.blue,C.gold][i%3]}}))
+});
+
+/* 8. 单品Top10 横向 */
+const prods=[...DATA.productTop].reverse().map(d=>({...d,name:d.name.length>18?d.name.slice(0,17)+'…':d.name}));
+mk('c_product',{
+  tooltip:{...baseTip,trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>`${p[0].name}<br/>营收 ${fmtMoney(p[0].value)} 元`},
+  grid:{left:130,right:56,top:8,bottom:16},
+  xAxis:{type:'value',...axisBase,axisLabel:{color:SUB,fontSize:10,formatter:v=>fmtWan(v)}},
+  yAxis:{type:'category',data:prods.map(d=>d.name),...axisBase,axisLabel:{color:TXT,fontSize:9}},
+  series:[{type:'bar',data:prods.map(d=>d.value),barWidth:'58%',
+    itemStyle:{borderRadius:[0,4,4,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'rgba(47,140,255,.3)'},{offset:1,color:C.purple}])},
+    label:{show:true,position:'right',color:TXT,fontSize:9,formatter:p=>fmtMoney(p.value)}}]
+});
+
+window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+﻿overall,value,rooms,location,cleanliness,service,sleep_quality,userid,hotel_id,hotel_name,hotel_region,hotel_class
+4.0,4.0,4.0,4.0,4.0,4.0,4.0,U00001,1456560,Eventi - a Kimpton Hotel,NY,4.0
+3.0,2.0,5.0,4.0,4.0,2.0,2.0,U00002,1776857,"The Setai Fifth Avenue, a Capella managed Hotel",NY,5.0
+5.0,5.0,,,5.0,5.0,5.0,U00003,93559,The Sherry-Netherland Hotel,NY,4.5
+5.0,3.0,,5.0,5.0,4.0,,U00004,1456560,Eventi - a Kimpton Hotel,NY,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00005,1966350,The Westin Houston Memorial City,TX,4.0
+4.0,4.0,5.0,5.0,5.0,4.0,5.0,U00006,1762573,Andaz 5th Avenue,NY,4.0
+5.0,4.0,5.0,5.0,5.0,5.0,5.0,U00007,98952,Four Seasons Hotel Houston,TX,5.0
+4.0,5.0,4.0,5.0,5.0,5.0,3.0,U00008,1158926,Hilton Garden Inn Houston Energy Corridor,TX,3.0
+5.0,5.0,,,5.0,2.0,5.0,U00009,1966350,The Westin Houston Memorial City,TX,4.0
+5.0,5.0,5.0,4.0,5.0,5.0,5.0,U00010,1158926,Hilton Garden Inn Houston Energy Corridor,TX,3.0
+2.0,1.0,1.0,1.0,2.0,2.0,1.0,U00011,107915,Drury Inn & Suites Houston Near The Galleria,TX,3.0
+5.0,5.0,5.0,4.0,5.0,5.0,5.0,U00012,1776857,"The Setai Fifth Avenue, a Capella managed Hotel",NY,5.0
+4.0,4.0,5.0,5.0,5.0,4.0,5.0,U00013,1762573,Andaz 5th Avenue,NY,4.0
+4.0,4.0,3.0,3.0,4.0,3.0,,U00014,80112,San Carlos Hotel,NY,4.0
+2.0,5.0,2.0,5.0,1.0,5.0,,U00015,108057,Residence Inn Houston Clear Lake,TX,3.0
+5.0,4.0,5.0,4.0,5.0,4.0,5.0,U00016,1200103,Hotel Sorella CITYCENTRE,TX,4.0
+5.0,4.0,5.0,5.0,5.0,3.0,5.0,U00017,1776857,"The Setai Fifth Avenue, a Capella managed Hotel",NY,5.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00018,258636,Alden-Houston,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00019,283873,"Hotel Icon, Autograph Collection",TX,4.0
+4.0,4.0,4.0,5.0,5.0,5.0,4.0,U00020,98952,Four Seasons Hotel Houston,TX,5.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00021,1641016,The Chatwal,NY,5.0
+3.0,3.0,2.0,5.0,4.0,3.0,4.0,U00022,98920,Houston Marriott Westchase,TX,3.5
+3.0,4.0,3.0,4.0,4.0,4.0,4.0,U00023,283873,"Hotel Icon, Autograph Collection",TX,4.0
+4.0,5.0,4.0,5.0,4.0,4.0,4.0,U00024,93396,The Iroquois,NY,4.0
+4.0,4.0,4.0,5.0,5.0,3.0,3.0,U00025,98920,Houston Marriott Westchase,TX,3.5
+4.0,3.0,4.0,5.0,4.0,4.0,5.0,U00026,99114,Westin Galleria Houston Hotel,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00027,223154,Hampton Inn Houston - Near The Galleria,TX,2.5
+5.0,5.0,4.0,5.0,5.0,4.0,,U00028,223164,Homewood Suites by Hilton Houston - Clear Lake,TX,3.0
+5.0,,,,,,,U00029,98952,Four Seasons Hotel Houston,TX,5.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00030,1762573,Andaz 5th Avenue,NY,4.0
+2.0,2.0,2.0,4.0,2.0,1.0,3.0,U00031,108148,Holiday Inn Houston Intercontinental Airport,TX,3.0
+4.0,4.0,,,4.0,4.0,4.0,U00032,93396,The Iroquois,NY,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00033,108149,Drury Inn & Suites Houston Hobby,TX,2.5
+5.0,5.0,,,5.0,5.0,5.0,U00034,223154,Hampton Inn Houston - Near The Galleria,TX,2.5
+2.0,3.0,4.0,5.0,3.0,4.0,5.0,U00035,108148,Holiday Inn Houston Intercontinental Airport,TX,3.0
+4.0,,3.0,5.0,5.0,5.0,5.0,U00036,98987,Marriott Houston Airport at George Bush Intercontinental,TX,3.5
+4.0,3.0,,,3.0,5.0,3.0,U00037,107834,Hyatt Place Houston/Greenspoint/IAH Airport,TX,3.0
+3.0,3.0,3.0,4.0,3.0,3.0,,U00038,223154,Hampton Inn Houston - Near The Galleria,TX,2.5
+4.0,3.0,4.0,5.0,4.0,4.0,4.0,U00039,93338,Hotel Beacon,NY,3.0
+2.0,2.0,2.0,1.0,1.0,3.0,2.0,U00040,98989,DoubleTree by Hilton Houston Hobby Airport,TX,3.5
+3.0,3.0,3.0,3.0,4.0,3.0,3.0,U00041,1456560,Eventi - a Kimpton Hotel,NY,4.0
+4.0,4.0,4.0,5.0,5.0,5.0,5.0,U00042,226728,Interstate Motor Lodge,TX,
+1.0,1.0,1.0,,1.0,2.0,,U00043,98989,DoubleTree by Hilton Houston Hobby Airport,TX,3.5
+3.0,3.0,2.0,5.0,4.0,4.0,4.0,U00044,99101,Sheraton North Houston at George Bush Intercontinental,TX,3.5
+5.0,4.0,,,5.0,5.0,5.0,U00045,93338,Hotel Beacon,NY,3.0
+5.0,4.0,5.0,4.0,5.0,5.0,5.0,U00046,1776857,"The Setai Fifth Avenue, a Capella managed Hotel",NY,5.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00047,99101,Sheraton North Houston at George Bush Intercontinental,TX,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00048,1456560,Eventi - a Kimpton Hotel,NY,4.0
+3.0,3.0,3.0,3.0,3.0,3.0,4.0,U00049,98936,Courtyard by Marriott Houston Brookhollow,TX,3.0
+4.0,4.0,4.0,2.0,4.0,4.0,4.0,U00050,98989,DoubleTree by Hilton Houston Hobby Airport,TX,3.5
+4.0,5.0,3.0,5.0,5.0,4.0,5.0,U00051,98936,Courtyard by Marriott Houston Brookhollow,TX,3.0
+3.0,3.0,3.0,3.0,3.0,3.0,,U00052,223148,Baymont Inn & Suites Houston,TX,2.5
+3.0,2.0,3.0,5.0,3.0,3.0,,U00053,99101,Sheraton North Houston at George Bush Intercontinental,TX,3.5
+1.0,2.0,2.0,2.0,1.0,,,U00054,223148,Baymont Inn & Suites Houston,TX,2.5
+5.0,4.0,5.0,5.0,5.0,5.0,5.0,U00055,1762573,Andaz 5th Avenue,NY,4.0
+3.0,3.0,2.0,4.0,4.0,4.0,2.0,U00056,107930,Candlewood Suites Houston by the Galleria,TX,2.0
+3.0,2.0,2.0,2.0,5.0,3.0,,U00057,258875,Comfort Suites,TX,2.5
+3.0,3.0,3.0,4.0,3.0,3.0,4.0,U00058,223148,Baymont Inn & Suites Houston,TX,2.5
+5.0,4.0,5.0,5.0,5.0,5.0,5.0,U00059,1762573,Andaz 5th Avenue,NY,4.0
+4.0,,,,,,,U00060,108150,Courtyard by Marriott Houston Hobby Airport,TX,3.0
+4.0,,,,,,,U00061,109748,Residence Inn Houston Medical Center/Reliant Park,TX,3.0
+3.0,4.0,3.0,3.0,3.0,4.0,4.0,U00062,98997,Hilton Houston Southwest,TX,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00063,98999,Courtyard Houston I-10 West/Energy Corridor,TX,3.0
+5.0,5.0,,,5.0,5.0,5.0,U00064,1456560,Eventi - a Kimpton Hotel,NY,4.0
+2.0,3.0,2.0,4.0,3.0,2.0,,U00065,257022,BEST WESTERN Fountainview Inn & Suites Near Galleria,TX,2.5
+4.0,4.0,4.0,4.0,4.0,4.0,4.0,U00066,98997,Hilton Houston Southwest,TX,3.5
+2.0,3.0,3.0,3.0,2.0,2.0,2.0,U00067,108148,Holiday Inn Houston Intercontinental Airport,TX,3.0
+4.0,3.0,,,4.0,3.0,2.0,U00068,93396,The Iroquois,NY,4.0
+2.0,3.0,1.0,4.0,1.0,2.0,1.0,U00069,257507,Four Points by Sheraton Houston Southwest,TX,3.0
+3.0,4.0,3.0,2.0,3.0,3.0,4.0,U00070,1549134,Houston Marriott South at Hobby Airport,TX,3.5
+2.0,,,,,,,U00071,257507,Four Points by Sheraton Houston Southwest,TX,3.0
+3.0,3.0,3.0,4.0,2.0,3.0,1.0,U00072,257507,Four Points by Sheraton Houston Southwest,TX,3.0
+4.0,,,,,,,U00073,98959,Holiday Inn Houston Reliant Park Area,TX,3.0
+4.0,,,,,,,U00074,223167,Hotel Derek Houston Galleria,TX,4.0
+4.0,4.0,4.0,4.0,4.0,4.0,4.0,U00075,98987,Marriott Houston Airport at George Bush Intercontinental,TX,3.5
+4.0,4.0,,,5.0,5.0,5.0,U00076,1456560,Eventi - a Kimpton Hotel,NY,4.0
+3.0,3.0,4.0,4.0,5.0,1.0,,U00077,93396,The Iroquois,NY,4.0
+4.0,4.0,4.0,5.0,5.0,4.0,,U00078,93396,The Iroquois,NY,4.0
+1.0,1.0,1.0,1.0,2.0,1.0,1.0,U00079,98997,Hilton Houston Southwest,TX,3.5
+3.0,3.0,,,3.0,3.0,3.0,U00080,98959,Holiday Inn Houston Reliant Park Area,TX,3.0
+4.0,5.0,4.0,5.0,4.0,4.0,4.0,U00081,1174691,Aloft Houston by the Galleria,TX,3.0
+3.0,3.0,3.0,3.0,3.0,3.0,4.0,U00082,223165,Homewood Suites by Hilton Houston - Westchase,TX,3.0
+4.0,4.0,4.0,5.0,4.0,4.0,4.0,U00083,107783,Comfort Suites Bush Intercontinental Airport,TX,2.5
+5.0,5.0,5.0,5.0,5.0,5.0,,U00084,223165,Homewood Suites by Hilton Houston - Westchase,TX,3.0
+2.0,,,3.0,4.0,4.0,,U00085,257507,Four Points by Sheraton Houston Southwest,TX,3.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00086,98987,Marriott Houston Airport at George Bush Intercontinental,TX,3.5
+2.0,4.0,2.0,3.0,3.0,3.0,1.0,U00087,257507,Four Points by Sheraton Houston Southwest,TX,3.0
+5.0,5.0,5.0,4.0,5.0,4.0,,U00088,1456560,Eventi - a Kimpton Hotel,NY,4.0
+4.0,4.0,3.0,4.0,3.0,3.0,,U00089,240439,Hilton Garden Inn Houston / Bush Intercontinental Airport,TX,3.0
+2.0,5.0,4.0,3.0,2.0,4.0,1.0,U00090,223142,Country Inn & Suites Intercontinental Airport,TX,2.5
+4.0,3.0,3.0,2.0,2.0,3.0,4.0,U00091,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+3.0,3.0,3.0,3.0,4.0,3.0,3.0,U00092,111618,Renaissance Houston Hotel Greenway Plaza,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00093,93396,The Iroquois,NY,4.0
+3.0,5.0,3.0,5.0,4.0,5.0,5.0,U00094,98944,Hilton Houston Post Oak,TX,4.0
+5.0,4.0,5.0,5.0,5.0,5.0,,U00095,99114,Westin Galleria Houston Hotel,TX,4.0
+4.0,4.0,5.0,5.0,4.0,4.0,4.0,U00096,98954,DoubleTree Suites by Hilton Houston by the Galleria,TX,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,,U00097,98987,Marriott Houston Airport at George Bush Intercontinental,TX,3.5
+4.0,4.0,4.0,5.0,4.0,5.0,,U00098,98944,Hilton Houston Post Oak,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00099,98954,DoubleTree Suites by Hilton Houston by the Galleria,TX,3.5
+3.0,4.0,5.0,1.0,4.0,4.0,5.0,U00100,1236696,Super 8 IAH West / Greenspoint,TX,2.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00101,99114,Westin Galleria Houston Hotel,TX,4.0
+4.0,4.0,4.0,5.0,5.0,4.0,4.0,U00102,98944,Hilton Houston Post Oak,TX,4.0
+5.0,4.0,5.0,5.0,5.0,4.0,4.0,U00103,111618,Renaissance Houston Hotel Greenway Plaza,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00104,98944,Hilton Houston Post Oak,TX,4.0
+3.0,2.0,4.0,4.0,5.0,3.0,,U00105,99114,Westin Galleria Houston Hotel,TX,4.0
+4.0,5.0,5.0,5.0,5.0,5.0,5.0,U00106,98943,Doubletree Hotel Houston Downtown,TX,3.5
+3.0,5.0,4.0,4.0,5.0,3.0,5.0,U00107,1103488,Sheraton Houston West,TX,3.5
+3.0,3.0,3.0,4.0,4.0,2.0,4.0,U00108,1657341,Courtyard Houston Medical Center,TX,3.0
+3.0,3.0,,,3.0,2.0,2.0,U00109,99114,Westin Galleria Houston Hotel,TX,4.0
+4.0,4.0,5.0,4.0,4.0,4.0,5.0,U00110,1649109,Houston Marriott Energy Corridor,TX,
+4.0,4.0,4.0,4.0,5.0,4.0,5.0,U00111,1649109,Houston Marriott Energy Corridor,TX,
+4.0,3.0,4.0,5.0,4.0,4.0,4.0,U00112,98943,Doubletree Hotel Houston Downtown,TX,3.5
+3.0,4.0,3.0,4.0,4.0,3.0,,U00113,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+4.0,4.0,4.0,3.0,5.0,4.0,,U00114,1103488,Sheraton Houston West,TX,3.5
+5.0,5.0,,,5.0,5.0,5.0,U00115,98943,Doubletree Hotel Houston Downtown,TX,3.5
+4.0,4.0,5.0,5.0,5.0,5.0,5.0,U00116,99066,Springhill Suites Houston Medical Center/Reliant Park,TX,3.0
+4.0,4.0,5.0,4.0,5.0,3.0,5.0,U00117,1456560,Eventi - a Kimpton Hotel,NY,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00118,93338,Hotel Beacon,NY,3.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00119,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+3.0,2.0,3.0,2.0,4.0,2.0,3.0,U00120,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+4.0,5.0,5.0,4.0,4.0,4.0,,U00121,98954,DoubleTree Suites by Hilton Houston by the Galleria,TX,3.5
+4.0,3.0,3.0,4.0,3.0,3.0,3.0,U00122,98991,Houston Marriott Medical Center,TX,4.0
+4.0,4.0,4.0,5.0,5.0,5.0,5.0,U00123,98991,Houston Marriott Medical Center,TX,4.0
+4.0,4.0,4.0,5.0,4.0,4.0,4.0,U00124,1575212,Holiday Inn Houston West Energy Corridor,TX,3.0
+3.0,3.0,3.0,5.0,3.0,3.0,3.0,U00125,99135,Westin Oaks Houston at the Galleria,TX,4.0
+4.0,3.0,4.0,4.0,5.0,3.0,3.0,U00126,98952,Four Seasons Hotel Houston,TX,5.0
+3.0,4.0,1.0,5.0,3.0,3.0,1.0,U00127,223134,SpringHill Suites Houston Hobby Airport,TX,3.0
+4.0,,,,,,,U00128,93396,The Iroquois,NY,4.0
+3.0,3.0,3.0,,3.0,3.0,,U00129,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+3.0,3.0,4.0,,4.0,3.0,,U00130,99103,Sheraton Suites Houston Near The Galleria,TX,3.5
+3.0,3.0,3.0,4.0,4.0,3.0,3.0,U00131,665163,Courtyard by Marriott Houston by the Galleria,TX,3.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00132,99114,Westin Galleria Houston Hotel,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00133,98944,Hilton Houston Post Oak,TX,4.0
+4.0,4.0,4.0,4.0,4.0,5.0,,U00134,283873,"Hotel Icon, Autograph Collection",TX,4.0
+4.0,4.0,4.0,4.0,4.0,4.0,4.0,U00135,99010,JW Marriott Houston,TX,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00136,99058,Hilton Houston NASA Clear Lake,TX,3.5
+3.0,,,,,,,U00137,93338,Hotel Beacon,NY,3.0
+3.0,,,,,,,U00138,1456560,Eventi - a Kimpton Hotel,NY,4.0
+5.0,5.0,5.0,5.0,5.0,5.0,,U00139,98943,Doubletree Hotel Houston Downtown,TX,3.5
+5.0,5.0,5.0,5.0,5.0,3.0,,U00140,93338,Hotel Beacon,NY,3.0
+5.0,5.0,5.0,,5.0,4.0,,U00141,98943,Doubletree Hotel Houston Downtown,TX,3.5
+5.0,,5.0,5.0,5.0,5.0,,U00142,98944,Hilton Houston Post Oak,TX,4.0
+3.0,4.0,4.0,4.0,4.0,4.0,,U00143,98944,Hilton Houston Post Oak,TX,4.0
+4.0,5.0,5.0,5.0,5.0,4.0,5.0,U00144,1440365,Sleep Inn & Suites,TX,2.0
+4.0,4.0,4.0,3.0,5.0,4.0,4.0,U00145,277894,Homewood Suites by Hilton HOU Intercontinental Airport,TX,3.0
+3.0,3.0,3.0,2.0,2.0,5.0,,U00146,107826,Houston Marriott North,TX,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00147,99010,JW Marriott Houston,TX,4.0
+4.0,3.0,5.0,2.0,5.0,4.0,5.0,U00148,1456560,Eventi - a Kimpton Hotel,NY,4.0
+4.0,5.0,4.0,5.0,5.0,5.0,,U00149,98944,Hilton Houston Post Oak,TX,4.0
+5.0,,5.0,4.0,5.0,5.0,5.0,U00150,1456560,Eventi - a Kimpton Hotel,NY,4.0
+4.0,3.0,5.0,4.0,4.0,4.0,4.0,U00151,286987,Inn at the Ballpark,TX,4.0
+4.0,4.0,4.0,5.0,4.0,5.0,4.0,U00152,107856,La Quinta Inn & Suites Houston Galleria Area,TX,2.5
+5.0,4.0,5.0,5.0,5.0,5.0,5.0,U00153,99010,JW Marriott Houston,TX,4.0
+4.0,,,,,,,U00154,286987,Inn at the Ballpark,TX,4.0
+5.0,4.0,,,4.0,5.0,4.0,U00155,1866401,Holiday Inn Hotel-Houston Westchase,TX,3.0
+3.0,3.0,3.0,4.0,5.0,5.0,4.0,U00156,282699,Hilton Americas - Houston,TX,4.0
+4.0,,,,,,,U00157,98956,Holiday Inn Hotel & Suites Houston Medical Center,TX,3.0
+4.0,4.0,4.0,4.0,5.0,5.0,,U00158,286987,Inn at the Ballpark,TX,4.0
+5.0,4.0,4.0,,4.0,4.0,,U00159,93338,Hotel Beacon,NY,3.0
+2.0,4.0,4.0,4.0,5.0,3.0,,U00160,99110,The Lancaster,TX,3.5
+4.0,5.0,3.0,5.0,3.0,4.0,3.0,U00161,107856,La Quinta Inn & Suites Houston Galleria Area,TX,2.5
+4.0,4.0,5.0,3.0,4.0,5.0,5.0,U00162,99060,Omni Houston Hotel,TX,4.5
+4.0,3.0,4.0,4.0,4.0,3.0,4.0,U00163,286988,Residence Inn Houston West University,TX,3.0
+3.0,3.0,4.0,,2.0,2.0,,U00164,99135,Westin Oaks Houston at the Galleria,TX,4.0
+1.0,3.0,3.0,3.0,4.0,1.0,3.0,U00165,286988,Residence Inn Houston West University,TX,3.0
+3.0,5.0,3.0,3.0,4.0,4.0,3.0,U00166,268151,Residence Inn by Marritt Houston Downtown /Convention Center,TX,3.0
+4.0,3.0,4.0,5.0,4.0,4.0,,U00167,286988,Residence Inn Houston West University,TX,3.0
+4.0,3.0,4.0,4.0,4.0,4.0,5.0,U00168,282699,Hilton Americas - Houston,TX,4.0
+4.0,5.0,4.0,4.0,5.0,4.0,5.0,U00169,99137,Hilton Houston North,TX,3.5
+4.0,4.0,5.0,4.0,4.0,5.0,5.0,U00170,99137,Hilton Houston North,TX,3.5
+4.0,4.0,4.0,4.0,4.0,4.0,4.0,U00171,570279,Hilton Garden Inn Houston Galleria,TX,3.0
+4.0,4.0,3.0,5.0,5.0,4.0,4.0,U00172,525232,Club Quarters in Houston,TX,3.5
+4.0,4.0,4.0,5.0,3.0,4.0,,U00173,525232,Club Quarters in Houston,TX,3.5
+4.0,5.0,3.0,4.0,4.0,3.0,,U00174,525232,Club Quarters in Houston,TX,3.5
+3.0,4.0,3.0,3.0,3.0,4.0,,U00175,525232,Club Quarters in Houston,TX,3.5
+4.0,4.0,4.0,4.0,4.0,5.0,4.0,U00176,99054,Houston Marriott West Loop by the Galleria,TX,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00177,641273,Hotel ZaZa Houston,TX,4.0
+3.0,3.0,,,3.0,2.0,4.0,U00178,596013,Indigo Houston at the Galleria,TX,3.0
+5.0,,,,,,,U00179,99060,Omni Houston Hotel,TX,4.5
+5.0,4.0,5.0,5.0,5.0,5.0,5.0,U00180,217616,The Muse Hotel New York,NY,4.0
+4.0,,,,,,,U00181,93589,The Michelangelo Hotel,NY,4.0
+4.0,4.0,4.0,5.0,4.0,,,U00182,99055,Omni Houston Hotel Westside,TX,4.0
+3.0,3.0,4.0,4.0,3.0,4.0,3.0,U00183,99054,Houston Marriott West Loop by the Galleria,TX,3.5
+4.0,5.0,4.0,5.0,4.0,4.0,4.0,U00184,219703,Sheraton Houston Brookhollow Hotel,TX,3.5
+4.0,5.0,5.0,5.0,4.0,3.0,5.0,U00185,578305,Residence Inn by Marriott Times Square New York,NY,3.0
+4.0,5.0,3.0,5.0,,4.0,,U00186,224224,"The Ritz-Carlton New York, Central Park",NY,5.0
+4.0,4.0,3.0,5.0,5.0,4.0,4.0,U00187,1025779,Candlewood Suites New York City Times Square,NY,3.0
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00188,208454,Sofitel New York,NY,4.5
+3.0,4.0,4.0,3.0,4.0,3.0,,U00189,1646128,InterContinental New York Times Square,NY,4.5
+4.0,4.0,5.0,4.0,5.0,5.0,4.0,U00190,1456411,Gansevoort Park Avenue NYC,NY,5.0
+4.0,,3.0,4.0,4.0,5.0,5.0,U00191,1646128,InterContinental New York Times Square,NY,4.5
+3.0,4.0,3.0,5.0,3.0,3.0,3.0,U00192,93335,The Kimberly Hotel,NY,4.0
+5.0,5.0,5.0,4.0,5.0,5.0,5.0,U00193,224224,"The Ritz-Carlton New York, Central Park",NY,5.0
+5.0,5.0,,,4.0,5.0,5.0,U00194,93467,Affinia Gardens,NY,3.5
+5.0,4.0,5.0,4.0,5.0,5.0,5.0,U00195,208454,Sofitel New York,NY,4.5
+4.0,3.0,4.0,4.0,3.0,5.0,4.0,U00196,1500405,Hampton Inn Manhattan / Times Square South,NY,3.0
+4.0,,,,,,,U00197,1456411,Gansevoort Park Avenue NYC,NY,5.0
+4.0,,,,,,,U00198,113309,Fitzpatrick Manhattan,NY,4.0
+4.0,3.0,4.0,4.0,3.0,4.0,3.0,U00199,99371,Courtyard by Marriott New York Manhattan / Midtown East,NY,3.5
+5.0,5.0,5.0,5.0,5.0,5.0,5.0,U00200,1500405,Hampton Inn Manhattan / Times Square South,NY,3.0

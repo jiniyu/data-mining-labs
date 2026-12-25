@@ -1,0 +1,11 @@
+target_user,hotel_name,weight,avg_rating,rating_count
+CATID_,Hilton Houston Post Oak,0.07607544448700904,4.5,2
+CATID_,Four Points by Sheraton Manhattan Chelsea,0.04975124378109453,4.0,1
+CATID_,Hyatt At Olive 8,0.04975124378109453,5.0,1
+CATID_,Hotel Palomar Los Angeles - Westwood - a Kimpton Hotel,0.04975124378109453,4.0,1
+CATID_,Ritz-Carlton Battery Park,0.04975124378109453,5.0,1
+CATID_,Inn at the Market,0.04975124378109453,5.0,1
+CATID_,Four Seasons Hotel Philadelphia,0.04975124378109453,4.0,1
+CATID_,Kitano New York,0.04020100502512563,4.0,1
+CATID_,Four Seasons Hotel San Francisco,0.04020100502512563,5.0,1
+CATID_,Hilton San Diego Gaslamp Quarter,0.04020100502512563,5.0,1

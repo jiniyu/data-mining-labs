@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖音「年轻人情绪」前因后果分析报告</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --line2:#f0f1f4;
+  --t1:#1a1d24; --t2:#5a6170; --t3:#8b929f;
+  --c1:#4C6EF5; --c2:#12B886; --c3:#F59F00; --c4:#FA5252; --c5:#7950F2; --c6:#E64980;
+  --warm:#F76707; --warn:#E8590C; --cool:#1C7ED6; --ok:#0CA678;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.65; padding:36px 20px 80px;
+}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* header */
+.hd{margin-bottom:32px}
+.hd .kicker{font-size:12px;letter-spacing:2px;color:var(--c1);font-weight:700;margin-bottom:10px}
+.hd h1{font-size:31px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+.hd .sub{font-size:14px;color:var(--t2);max-width:820px}
+.hd .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 13px;font-size:12px;color:var(--t2)}
+.chip b{color:var(--t1);font-weight:700}
+
+/* answer box */
+.answer{background:linear-gradient(135deg,#fff 0%,#f8f9ff 100%);border:1px solid #dbe0f5;border-left:4px solid var(--c1);
+  border-radius:12px;padding:22px 26px;margin-bottom:34px}
+.answer h2{font-size:17px;margin-bottom:14px;font-weight:800}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.aitem{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+.aitem .q{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.aitem .a{font-size:12.5px;color:var(--t2);line-height:1.55}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px}
+.t-yes{background:#e6f7f0;color:#0a7f5a}
+.t-half{background:#fff4e0;color:#b35c00}
+.t-no{background:#ffe9e9;color:#c92a2a}
+
+/* section */
+section{margin-bottom:40px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh .no{font-size:12px;font-weight:800;color:#fff;background:var(--t1);width:24px;height:24px;border-radius:6px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sh h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.sd{font-size:13px;color:var(--t2);margin:0 0 18px 36px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.card+.card{margin-top:14px}
+.card h3{font-size:15px;font-weight:800;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+
+/* coverage table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:700;color:var(--t2);font-size:12px;padding:9px 10px;border-bottom:2px solid var(--line);
+  background:#fafbfc;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--t1)}
+tr:last-child td{border-bottom:none}
+td.dim{color:var(--t3)}
+
+/* bar chart */
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 108px;align-items:center;gap:12px}
+.bar-row .lb{font-size:13px;font-weight:700;text-align:right}
+.bar-track{background:#f2f3f6;border-radius:5px;height:26px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:9px;
+  font-size:11.5px;color:#fff;font-weight:700;white-space:nowrap}
+.bar-row .vl{font-size:12px;color:var(--t2)}
+.bar-row .vl b{color:var(--t1);font-size:13.5px}
+
+/* flow diagram */
+.flowbox{overflow-x:auto;padding:6px 0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--t2);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* chain cards */
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ch-hd{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.ch-hd .nm{font-size:16px;font-weight:800}
+.ch-hd .nm small{display:block;font-size:11px;opacity:.85;font-weight:500;margin-top:1px}
+.ch-hd .ct{font-size:12px;opacity:.9;text-align:right;line-height:1.35}
+.ch-bd{padding:16px 18px}
+.ch-blk{margin-bottom:14px}
+.ch-blk:last-child{margin-bottom:0}
+.blk-t{font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.blk-t .dot{width:7px;height:7px;border-radius:50%}
+.mini{display:flex;flex-direction:column;gap:5px}
+.mi{display:grid;grid-template-columns:1fr 52px;gap:8px;align-items:center;font-size:12.5px}
+.mi .mn{color:var(--t1);display:flex;align-items:center;gap:6px}
+.mi .mt{height:7px;border-radius:4px;flex:1;max-width:150px;background:#f0f1f4;overflow:hidden}
+.mi .mt i{display:block;height:100%;border-radius:4px}
+.mi .mv{color:var(--t2);font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums}
+.mi .mv b{color:var(--t1)}
+
+/* gap chart */
+.gap-row{display:grid;grid-template-columns:130px 1fr 76px;align-items:center;gap:12px;padding:7px 0}
+.gap-row .gl{font-size:12.5px;font-weight:600;text-align:right;color:var(--t1)}
+.gap-track{height:20px;position:relative;background:#f2f3f6;border-radius:4px}
+.gap-zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#c4c8d0}
+.gap-bar{position:absolute;top:3px;height:14px;border-radius:3px}
+.gap-row .gv{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.gv.short{color:var(--warn)} .gv.over{color:#868e96}
+.axis{display:grid;grid-template-columns:130px 1fr 76px;gap:12px;font-size:11px;color:var(--t3);margin-bottom:6px}
+.axis .a-l{text-align:right}
+.axis .a-m{display:flex;justify-content:space-between}
+
+/* insight */
+.ins{background:#fffaf2;border:1px solid #ffe4c2;border-radius:10px;padding:16px 18px;margin-top:14px}
+.ins h4{font-size:13.5px;font-weight:800;color:var(--warn);margin-bottom:8px}
+.ins ul{list-style:none;font-size:13px;color:#4a3f33}
+.ins li{padding:4px 0 4px 16px;position:relative;line-height:1.6}
+.ins li:before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
+.ins li b{color:var(--t1)}
+
+.note{font-size:12px;color:var(--t3);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6}
+.kv{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+.kv .k{font-size:12px;color:var(--t2)}
+.kv .k b{display:block;font-size:22px;color:var(--t1);font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--t3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <div class="kicker">EMOTION CAUSALITY REPORT</div>
+  <h1>抖音「年轻人情绪」前因后果分析</h1>
+  <div class="sub">基于 2,256 条视频文案 + 84,429 条评论，在原有情绪分类统计之上，补齐<b>「情绪从哪来 → 变成什么 → 怎么解决」</b>的完整因果链。</div>
+  <div class="meta">
+    <span class="chip">视频样本 <b>2,256</b></span>
+    <span class="chip">评论样本 <b>84,429</b></span>
+    <span class="chip">采集关键词 <b>37</b></span>
+    <span class="chip">情绪类目 <b>13</b></span>
+    <span class="chip">方法 <b>中文情绪词典 + 因果词典匹配</b></span>
+  </div>
+</div>
+
+<!-- ============ 直接回答 ============ -->
+<div class="answer">
+  <h2>先直接回答：你问的这几项，原表分析了吗？</h2>
+  <div class="agrid">
+    <div class="aitem">
+      <div class="q"><span class="tag t-yes">已有</span>情绪排序前 6</div>
+      <div class="a">03_汇总分析 已给出视频侧与评论侧全部 13 类情绪的数量与占比，可直接排序。但<b>两侧口径未合并</b>，本报告补了综合热度排序。</div>
+    </div>
+    <div class="aitem">
+      <div class="q"><span class="tag t-yes">已有</span>主情绪</div>
+      <div class="a">有。「情绪主类」字段已定义（词典最高分为主类），视频、评论两侧均有完整分布表。</div>
+    </div>
+    <div class="aitem">
+      <div class="q"><span class="tag t-half">残缺</span>次情绪</div>
+      <div class="a">01 表「情绪标签」里存了主/次（如「焦虑/内耗」），但<b>汇总层从未单独统计过次情绪</b>。本报告首次拆出，40% 的视频带次情绪。</div>
+    </div>
+    <div class="aitem">
+      <div class="q"><span class="tag t-no">没有</span>情绪怎么来的（前因）</div>
+      <div class="a">原表 8 张工作表<b>没有任何成因维度</b>，只回答了「是什么情绪」「几点发的」「在哪发的」，没回答「为什么」。本报告新增。</div>
+    </div>
+    <div class="aitem">
+      <div class="q"><span class="tag t-no">没有</span>怎么解决的（应对）</div>
+      <div class="a">原表只有「治愈向上 / 自我成长」这类<b>结果态</b>标签，没有归因到具体解法。本报告从文案与评论中挖出 7 类解法。</div>
+    </div>
+    <div class="aitem">
+      <div class="q"><span class="tag t-no">没有</span>前因后果图</div>
+      <div class="a">完全没有。原表 04 是「视频情绪 × 评论情绪」交叉矩阵，不是因果链。本报告新增全链路图 + TOP6 逐个链路。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1 覆盖盘点 ============ -->
+<section>
+  <div class="sh"><span class="no">1</span><h2>原表 8 张工作表覆盖盘点</h2></div>
+  <p class="sd">绿色=已覆盖，黄色=有数据未统计，红色=完全缺失。</p>
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th style="width:120px">分析维度</th><th style="width:110px">状态</th><th>原表在哪 / 差在哪</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>情绪分类分布</b></td><td><span class="tag t-yes">已覆盖</span></td><td>03_汇总分析：视频 15 类、评论 15 类，含数量 / 占比 / 平均点赞 / 总互动量</td></tr>
+        <tr><td><b>情绪极性</b></td><td><span class="tag t-yes">已覆盖</span></td><td>03 表：负向 / 中性 / 正向 / 混合。视频负向 52.1%，评论负向 46.0%</td></tr>
+        <tr><td><b>主情绪</b></td><td><span class="tag t-yes">已覆盖</span></td><td>「情绪主类」字段，00_说明 已定义取分规则（最高分为主类）</td></tr>
+        <tr><td><b>次情绪</b></td><td><span class="tag t-half">有数据未统计</span></td><td class="dim">01 表「情绪标签」存了「主/次」，00_说明 写了"次高分不低于主类 60% 时并列计入"，但<b>没有任何汇总表输出次情绪分布</b></td></tr>
+        <tr><td><b>情绪排序 TOP6</b></td><td><span class="tag t-half">部分</span></td><td class="dim">视频侧、评论侧各自可排序，但<b>缺少统一口径的综合排序</b>；且评论侧 TOP1 是「未分类 29.3%」，直接排序会失真</td></tr>
+        <tr><td><b>时间维度</b></td><td><span class="tag t-yes">已覆盖</span></td><td>08 表：24 小时评论分布、星期分布、视频发布时段；已验证"深夜 emo"（深夜负向 50.9% vs 其余 44.7%）</td></tr>
+        <tr><td><b>地域维度</b></td><td><span class="tag t-yes">已覆盖</span></td><td>08 表：评论 IP 属地 TOP20</td></tr>
+        <tr><td><b>视频×评论情绪交叉</b></td><td><span class="tag t-yes">已覆盖</span></td><td>04 表 14×14 矩阵（内容引发 vs 用户反馈，<b>非因果链</b>）</td></tr>
+        <tr><td><b>高频情绪词</b></td><td><span class="tag t-yes">已覆盖</span></td><td>05 表：60 个词。但只列词频，<b>未做因果归类</b>——「流泪」到底是原因、结果还是解法，原表没区分</td></tr>
+        <tr><td style="color:#c92a2a"><b>前因（情绪从哪来）</b></td><td><span class="tag t-no">完全缺失</span></td><td class="dim">8 张表中<b>无任何成因 / 触发源 / 归因字段</b>。本报告新增 8 类成因</td></tr>
+        <tr><td style="color:#c92a2a"><b>后果（情绪外化成什么）</b></td><td><span class="tag t-no">完全缺失</span></td><td class="dim">无行为 / 生理 / 求助类外化指标。本报告新增 4 类后果</td></tr>
+        <tr><td style="color:#c92a2a"><b>解法（怎么解决）</b></td><td><span class="tag t-no">完全缺失</span></td><td class="dim">只有"治愈向上 / 自我成长"结果标签，<b>无具体解法归因</b>。本报告新增 7 类解法</td></tr>
+        <tr><td style="color:#c92a2a"><b>前因后果链路图</b></td><td><span class="tag t-no">完全缺失</span></td><td class="dim">06_图表看板 是全量分布柱状图，<b>无因果流向图</b>。本报告新增</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>一句话结论：</b>原表做的是「情绪 census（人口普查）」——把情绪是什么、有多少、几点、在哪，统计得非常扎实；但做的是<b>静态切面</b>，没有<b>因果流向</b>。本报告在它的数据底座上补上「因 → 果 → 解」。</div>
+  </div>
+</section>
+
+<!-- ============ 2 TOP6 ============ -->
+<section>
+  <div class="sh"><span class="no">2</span><h2>情绪综合排序 TOP6（主情绪）</h2></div>
+  <p class="sd">综合热度 = 视频占比×40% + 评论占比×60%（评论更能代表真实发声，权重更高）。评论侧「未分类」29.3% 已剔除，避免挤占真实情绪位次。</p>
+  <div class="card">
+    <h3>全量 13 类情绪 · 综合热度排序</h3>
+    <div class="bars">
+      <div class="bar-row"><span class="lb">抑郁低落</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)">16.30</div></div><span class="vl"><b>15,915</b> 评 / 280 视</span></div>
+      <div class="bar-row"><span class="lb">治愈向上</span><div class="bar-track"><div class="bar-fill" style="width:58.2%;background:var(--c2)">9.48</div></div><span class="vl"><b>7,117</b> 评 / 250 视</span></div>
+      <div class="bar-row"><span class="lb">学业职场</span><div class="bar-track"><div class="bar-fill" style="width:48.7%;background:var(--c3)">7.94</div></div><span class="vl"><b>4,806</b> 评 / 256 视</span></div>
+      <div class="bar-row"><span class="lb">焦虑</span><div class="bar-track"><div class="bar-fill" style="width:38.9%;background:var(--c4)">6.34</div></div><span class="vl"><b>4,480</b> 评 / 178 视</span></div>
+      <div class="bar-row"><span class="lb">压力疲惫</span><div class="bar-track"><div class="bar-fill" style="width:31.9%;background:var(--c5)">5.20</div></div><span class="vl"><b>3,049</b> 评 / 172 视</span></div>
+      <div class="bar-row"><span class="lb">婚恋家庭</span><div class="bar-track"><div class="bar-fill" style="width:30.8%;background:var(--c6)">5.02</div></div><span class="vl"><b>3,492</b> 评 / 145 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">自我成长</span><div class="bar-track"><div class="bar-fill" style="width:30.8%;background:#adb5bd">5.02</div></div><span class="vl" style="color:var(--t3)"><b>1,971</b> 评 / 206 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">经济焦虑</span><div class="bar-track"><div class="bar-fill" style="width:28.6%;background:#ced4da">4.66</div></div><span class="vl" style="color:var(--t3)"><b>3,952</b> 评 / 104 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">内耗</span><div class="bar-track"><div class="bar-fill" style="width:26.9%;background:#ced4da">4.38</div></div><span class="vl" style="color:var(--t3)"><b>2,476</b> 评 / 149 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">孤独疏离</span><div class="bar-track"><div class="bar-fill" style="width:25.5%;background:#ced4da">4.16</div></div><span class="vl" style="color:var(--t3)"><b>3,232</b> 评 / 105 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">躺平摆烂</span><div class="bar-track"><div class="bar-fill" style="width:21.7%;background:#ced4da">3.54</div></div><span class="vl" style="color:var(--t3)"><b>1,297</b> 评 / 150 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">迷茫无意义</span><div class="bar-track"><div class="bar-fill" style="width:19.3%;background:#ced4da">3.14</div></div><span class="vl" style="color:var(--t3)"><b>2,747</b> 评 / 65 视</span></div>
+      <div class="bar-row"><span class="lb" style="color:var(--t3)">愤怒破防</span><div class="bar-track"><div class="bar-fill" style="width:13.9%;background:#ced4da">2.26</div></div><span class="vl" style="color:var(--t3)"><b>1,611</b> 评 / 64 视</span></div>
+    </div>
+    <div class="note">
+      <b>排序口径提醒：</b>①「婚恋家庭」与「自我成长」综合热度均为 5.02 并列第 6，此处按评论量多者（婚恋家庭 3,492）取前。②若只看视频侧排序，前三是<b>抑郁低落 / 学业职场 / 治愈向上</b>；只看评论侧则是<b>抑郁低落 / 治愈向上 / 学业职场</b>——「治愈向上」在评论区比在内容侧更活跃，说明<b>用户自发传播正向内容的意愿高于创作者供给</b>。③经济焦虑很特殊：视频仅 104 条（第 11），评论却有 3,952 条（第 4），是典型的<b>"内容少但讨论热"</b>。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>传播力对照：哪种情绪更能被看见</h3>
+    <table>
+      <thead><tr><th>情绪</th><th>视频数</th><th>平均点赞</th><th>平均评论</th><th>总互动量</th><th>解读</th></tr></thead>
+      <tbody>
+        <tr><td><b>治愈向上</b></td><td>250</td><td>358,659</td><td>12,424</td><td>1.38 亿</td><td>供给量第 3，传播力<b>第 1</b></td></tr>
+        <tr><td><b>孤独疏离</b></td><td>105</td><td><b>379,992</b></td><td><b>22,968</b></td><td>0.58 亿</td><td>供给最少但<b>单条引爆力最强</b>，评论率是均值的 3 倍</td></tr>
+        <tr><td><b>抑郁低落</b></td><td>280</td><td>303,641</td><td>9,307</td><td>1.17 亿</td><td>量最大，互动中上——<b>共鸣型消费</b></td></tr>
+        <tr><td><b>学业职场</b></td><td>256</td><td>173,011</td><td>8,747</td><td>0.76 亿</td><td>供给第 2，但传播效率<b>明显偏低</b></td></tr>
+        <tr><td><b>经济焦虑</b></td><td>104</td><td>92,269</td><td>5,919</td><td>0.16 亿</td><td>传播力<b>垫底</b>——钱的话题人人有，但没人愿意公开演</td></tr>
+        <tr><td><b>躺平摆烂</b></td><td>150</td><td>103,285</td><td>6,602</td><td>0.26 亿</td><td>态度型内容，互动偏冷</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 3 次情绪 ============ -->
+<section>
+  <div class="sh"><span class="no">3</span><h2>主情绪 × 次情绪（原表缺失项）</h2></div>
+  <p class="sd">2,256 条视频中 <b>901 条（39.9%）</b>带次情绪。次情绪揭示的是「情绪的复合结构」——年轻人很少只有一种情绪。</p>
+  <div class="card">
+    <h3>TOP6 主情绪各自最常搭配的次情绪</h3>
+    <table>
+      <thead><tr><th style="width:110px">主情绪</th><th style="width:130px">次情绪 TOP1</th><th style="width:130px">次情绪 TOP2</th><th style="width:130px">次情绪 TOP3</th><th>复合结构解读</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:var(--c1)">抑郁低落</b></td><td>治愈向上 36 (12.9%)</td><td>孤独疏离 17 (6.1%)</td><td>愤怒破防 13 (4.6%)</td><td>"丧但想被治愈"——低落里最常夹带的是<b>对治愈的渴望</b>，而非单纯下沉</td></tr>
+        <tr><td><b style="color:var(--c2)">治愈向上</b></td><td>自我成长 51 (20.4%)</td><td>婚恋家庭 15 (6.0%)</td><td>学业职场 13 (5.2%)</td><td>治愈常与成长绑定，<b>"治愈→变强"</b>是主流叙事</td></tr>
+        <tr><td><b style="color:var(--c3)">学业职场</b></td><td>焦虑 17 (6.6%)</td><td>治愈向上 11 (4.3%)</td><td>压力疲惫 6 (2.3%)</td><td>学业职场压力的外溢方向是<b>焦虑</b>，不是抑郁</td></tr>
+        <tr><td><b style="color:var(--c4)">焦虑</b></td><td><b>内耗 36 (20.2%)</b></td><td>抑郁低落 29 (16.3%)</td><td>治愈向上 15 (8.4%)</td><td><b>最强复合对：焦虑 ↔ 内耗</b>。焦虑不只是"慌"，是对自我的持续消耗</td></tr>
+        <tr><td><b style="color:var(--c5)">压力疲惫</b></td><td>躺平摆烂 14 (8.1%)</td><td>学业职场 11 (6.4%)</td><td>治愈向上 8 (4.7%)</td><td>压力的直接出口是<b>摆烂</b>——不是崩溃，是放弃抵抗</td></tr>
+        <tr><td><b style="color:var(--c6)">婚恋家庭</b></td><td>抑郁低落 7 (4.8%)</td><td>治愈向上 4 (2.8%)</td><td>压力疲惫 4 (2.8%)</td><td>复合率最低，婚恋议题<b>情绪纯度高</b>、指向明确</td></tr>
+      </tbody>
+    </table>
+    <div class="ins">
+      <h4>次情绪中复合强度最高的两组</h4>
+      <ul>
+        <li><b>焦虑 × 内耗（20.2%）：</b>焦虑类视频中约每 5 条有 1 条同时标注「内耗」，为该组合在全部配对中的最高值；焦虑 × 抑郁低落为 16.3%，居次。两组配对的方向不同，前者指向自我消耗类表达，后者指向低落类表达。</li>
+        <li><b>抑郁低落 × 治愈向上（12.9%）：</b>该类次情绪的最高项不是更深的负向类，而是修复类；孤独疏离（6.1%）与愤怒破防（4.6%）居次。负向主类与修复类次情绪在同一条内容上并存，是该类内容的一个结构性特征。</li>
+      </ul>
+    </div>
+    <div class="note">次情绪全局分布：治愈向上 146 · 抑郁低落 143 · 自我成长 114 · 学业职场 88 · 内耗 68 · 焦虑 63 · 躺平摆烂 53 · 压力疲惫 51。注意<b>「治愈向上」同时是最多次情绪</b>——它是各类负面情绪共用的"解药标签"。</div>
+  </div>
+</section>
+
+<!-- ============ 4 总链路图 ============ -->
+<section>
+  <div class="sh"><span class="no">4</span><h2>前因 → 情绪 → 后果 → 解法 · 全链路图（核心新增）</h2></div>
+  <p class="sd">左侧 8 类成因按评论命中量排序，中间 6 大主情绪，右侧上下分别为外化后果与应对解法。连线粗细 = 共现强度。</p>
+  <div class="card">
+    <div class="flowbox">
+      <svg viewBox="0 0 1160 620" width="1160" height="620" xmlns="http://www.w3.org/2000/svg" style="min-width:1160px">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#c0c6d0"/>
+          </marker>
+        </defs>
+
+        <!-- 列标题 -->
+        <text x="130" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5a6170">① 前因 · 情绪从哪来</text>
+        <text x="130" y="43" text-anchor="middle" font-size="11" fill="#8b929f">（评论命中量，n=84,429）</text>
+        <text x="560" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5a6170">② 主情绪 TOP6</text>
+        <text x="560" y="43" text-anchor="middle" font-size="11" fill="#8b929f">（评论条数）</text>
+        <text x="1010" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5a6170">③ 后果 · 外化成什么</text>
+        <text x="1010" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#5a6170">④ 解法 · 怎么解决</text>
+        <text x="1010" y="317" text-anchor="middle" font-size="11" fill="#8b929f">（评论命中量）</text>
+
+        <!-- ===== 成因 8 个节点 ===== -->
+        <g font-size="12.5">
+          <rect x="30" y="60" width="200" height="40" rx="7" fill="#fff4e6" stroke="#ffc078"/>
+          <text x="46" y="78" font-weight="700" fill="#1a1d24">未来不确定</text>
+          <text x="46" y="93" font-size="11" fill="#8b5a00">9,024 条 · 10.7%</text>
+          <text x="214" y="85" text-anchor="end" font-size="15" font-weight="800" fill="#e8590c">10.7%</text>
+
+          <rect x="30" y="108" width="200" height="40" rx="7" fill="#fff4e6" stroke="#ffc078"/>
+          <text x="46" y="126" font-weight="700" fill="#1a1d24">人际社交 / 孤独</text>
+          <text x="46" y="141" font-size="11" fill="#8b5a00">8,119 条 · 9.6%</text>
+          <text x="214" y="133" text-anchor="end" font-size="15" font-weight="800" fill="#e8590c">9.6%</text>
+
+          <rect x="30" y="156" width="200" height="40" rx="7" fill="#ffe9e9" stroke="#ffa8a8"/>
+          <text x="46" y="174" font-weight="700" fill="#1a1d24">婚恋家庭</text>
+          <text x="46" y="189" font-size="11" fill="#a03030">6,232 条 · 7.4%</text>
+          <text x="214" y="181" text-anchor="end" font-size="15" font-weight="800" fill="#e03131">7.4%</text>
+
+          <rect x="30" y="204" width="200" height="40" rx="7" fill="#fff4e6" stroke="#ffc078"/>
+          <text x="46" y="222" font-weight="700" fill="#1a1d24">工作职场</text>
+          <text x="46" y="237" font-size="11" fill="#8b5a00">5,755 条 · 6.8%</text>
+          <text x="214" y="229" text-anchor="end" font-size="15" font-weight="800" fill="#e8590c">6.8%</text>
+
+          <rect x="30" y="252" width="200" height="40" rx="7" fill="#fff4e6" stroke="#ffc078"/>
+          <text x="46" y="270" font-weight="700" fill="#1a1d24">身心健康 / 作息</text>
+          <text x="46" y="285" font-size="11" fill="#8b5a00">3,575 条 · 4.2%</text>
+          <text x="214" y="277" text-anchor="end" font-size="15" font-weight="800" fill="#e8590c">4.2%</text>
+
+          <rect x="30" y="300" width="200" height="40" rx="7" fill="#fff4e6" stroke="#ffc078"/>
+          <text x="46" y="318" font-weight="700" fill="#1a1d24">学业考试</text>
+          <text x="46" y="333" font-size="11" fill="#8b5a00">2,726 条 · 3.2%</text>
+          <text x="214" y="325" text-anchor="end" font-size="15" font-weight="800" fill="#e8590c">3.2%</text>
+
+          <rect x="30" y="348" width="200" height="40" rx="7" fill="#f1f3f5" stroke="#dee2e6"/>
+          <text x="46" y="366" font-weight="700" fill="#1a1d24">经济压力</text>
+          <text x="46" y="381" font-size="11" fill="#5a6170">2,145 条 · 2.5%</text>
+          <text x="214" y="373" text-anchor="end" font-size="15" font-weight="800" fill="#868e96">2.5%</text>
+
+          <rect x="30" y="396" width="200" height="40" rx="7" fill="#f1f3f5" stroke="#dee2e6"/>
+          <text x="46" y="414" font-weight="700" fill="#1a1d24">比较与自我要求</text>
+          <text x="46" y="429" font-size="11" fill="#5a6170">1,890 条 · 2.2%</text>
+          <text x="214" y="421" text-anchor="end" font-size="15" font-weight="800" fill="#868e96">2.2%</text>
+        </g>
+
+        <!-- ===== 情绪 6 个节点 ===== -->
+        <g font-size="12.5">
+          <rect x="440" y="70" width="240" height="52" rx="8" fill="#4C6EF5"/>
+          <text x="458" y="92" font-size="14" font-weight="800" fill="#fff">抑郁低落</text>
+          <text x="458" y="110" font-size="11" fill="#dbe4fd">15,915 条 · 评论侧 18.9%</text>
+          <text x="664" y="102" text-anchor="end" font-size="17" font-weight="800" fill="#fff">18.9%</text>
+
+          <rect x="440" y="136" width="240" height="52" rx="8" fill="#12B886"/>
+          <text x="458" y="158" font-size="14" font-weight="800" fill="#fff">治愈向上</text>
+          <text x="458" y="176" font-size="11" fill="#d3f5e9">7,117 条 · 评论侧 8.4%</text>
+          <text x="664" y="168" text-anchor="end" font-size="17" font-weight="800" fill="#fff">8.4%</text>
+
+          <rect x="440" y="202" width="240" height="52" rx="8" fill="#F59F00"/>
+          <text x="458" y="224" font-size="14" font-weight="800" fill="#fff">学业职场</text>
+          <text x="458" y="242" font-size="11" fill="#ffeecd">4,806 条 · 评论侧 5.7%</text>
+          <text x="664" y="234" text-anchor="end" font-size="17" font-weight="800" fill="#fff">5.7%</text>
+
+          <rect x="440" y="268" width="240" height="52" rx="8" fill="#FA5252"/>
+          <text x="458" y="290" font-size="14" font-weight="800" fill="#fff">焦虑</text>
+          <text x="458" y="308" font-size="11" fill="#ffd9d9">4,480 条 · 评论侧 5.3%</text>
+          <text x="664" y="300" text-anchor="end" font-size="17" font-weight="800" fill="#fff">5.3%</text>
+
+          <rect x="440" y="334" width="240" height="52" rx="8" fill="#7950F2"/>
+          <text x="458" y="356" font-size="14" font-weight="800" fill="#fff">压力疲惫</text>
+          <text x="458" y="374" font-size="11" fill="#e5dbfb">3,049 条 · 评论侧 3.6%</text>
+          <text x="664" y="366" text-anchor="end" font-size="17" font-weight="800" fill="#fff">3.6%</text>
+
+          <rect x="440" y="400" width="240" height="52" rx="8" fill="#E64980"/>
+          <text x="458" y="422" font-size="14" font-weight="800" fill="#fff">婚恋家庭</text>
+          <text x="458" y="440" font-size="11" fill="#ffdce8">3,492 条 · 评论侧 4.1%</text>
+          <text x="664" y="432" text-anchor="end" font-size="17" font-weight="800" fill="#fff">4.1%</text>
+        </g>
+
+        <!-- 成因 -> 情绪 连线（粗=强） -->
+        <g stroke="#c0c6d0" fill="none" marker-end="url(#ar)">
+          <path d="M232,80 C330,80 360,96 436,96" stroke-width="3.2" stroke="#e8590c" opacity=".75"/>
+          <path d="M232,128 C330,128 360,162 436,162" stroke-width="3" stroke="#e8590c" opacity=".75"/>
+          <path d="M232,176 C330,176 360,428 436,428" stroke-width="4.5" stroke="#e03131" opacity=".8"/>
+          <path d="M232,224 C330,224 360,228 436,228" stroke-width="4" stroke="#e8590c" opacity=".8"/>
+          <path d="M232,272 C330,272 360,294 436,294" stroke-width="3.4" stroke="#e8590c" opacity=".75"/>
+          <path d="M232,320 C330,320 360,228 436,228" stroke-width="4.8" stroke="#e03131" opacity=".85"/>
+          <path d="M232,368 C330,368 360,360 436,360" stroke-width="2.2" stroke="#adb5bd" opacity=".7"/>
+          <path d="M232,416 C330,416 360,162 436,162" stroke-width="2" stroke="#adb5bd" opacity=".7"/>
+          <path d="M232,80 C300,80 350,360 436,360" stroke-width="1.6" stroke="#dee2e6" opacity=".6"/>
+        </g>
+
+        <!-- 情绪 -> 后果 / 解法 主干 -->
+        <g stroke="#c0c6d0" fill="none" marker-end="url(#ar)">
+          <path d="M684,96 C790,96 800,90 900,90" stroke-width="5" stroke="#4C6EF5" opacity=".8"/>
+          <path d="M684,162 C790,162 800,112 900,112" stroke-width="2.4" stroke="#12B886" opacity=".7"/>
+          <path d="M684,228 C790,228 800,134 900,134" stroke-width="2.6" stroke="#F59F00" opacity=".7"/>
+          <path d="M684,294 C790,294 800,156 900,156" stroke-width="3.2" stroke="#FA5252" opacity=".75"/>
+          <path d="M684,360 C790,360 800,178 900,178" stroke-width="2.6" stroke="#7950F2" opacity=".7"/>
+          <path d="M684,428 C790,428 800,200 900,200" stroke-width="1.8" stroke="#E64980" opacity=".65"/>
+
+          <path d="M684,96 C790,96 800,372 900,372" stroke-width="3.4" stroke="#4C6EF5" opacity=".75"/>
+          <path d="M684,162 C790,162 800,396 900,396" stroke-width="2.4" stroke="#12B886" opacity=".7"/>
+          <path d="M684,228 C790,228 800,420 900,420" stroke-width="3" stroke="#F59F00" opacity=".75"/>
+          <path d="M684,294 C790,294 800,444 900,444" stroke-width="2.4" stroke="#FA5252" opacity=".7"/>
+          <path d="M684,360 C790,360 800,468 900,468" stroke-width="2.4" stroke="#7950F2" opacity=".7"/>
+          <path d="M684,428 C790,428 800,492 900,492" stroke-width="2" stroke="#E64980" opacity=".65"/>
+        </g>
+
+        <!-- ===== 后果 4 类 ===== -->
+        <g font-size="12.5">
+          <rect x="900" y="66" width="230" height="38" rx="7" fill="#f8f0f0" stroke="#f3c2c2"/>
+          <text x="916" y="82" font-weight="700" fill="#1a1d24">生理反应（哭/失眠/累）</text>
+          <text x="1114" y="90" text-anchor="end" font-size="14" font-weight="800" fill="#c92a2a">19.0%</text>
+
+          <rect x="900" y="110" width="230" height="38" rx="7" fill="#f8f0f0" stroke="#f3c2c2"/>
+          <text x="916" y="126" font-weight="700" fill="#1a1d24">共鸣传播（世另我/破防）</text>
+          <text x="1114" y="134" text-anchor="end" font-size="14" font-weight="800" fill="#c92a2a">6.2%</text>
+
+          <rect x="900" y="154" width="230" height="38" rx="7" fill="#f8f0f0" stroke="#f3c2c2"/>
+          <text x="916" y="170" font-weight="700" fill="#1a1d24">行为退缩（躺平/辞职/逃）</text>
+          <text x="1114" y="178" text-anchor="end" font-size="14" font-weight="800" fill="#c92a2a">4.5%</text>
+
+          <rect x="900" y="198" width="230" height="38" rx="7" fill="#f8f0f0" stroke="#f3c2c2"/>
+          <text x="916" y="214" font-weight="700" fill="#1a1d24">表达求助（怎么办/救救）</text>
+          <text x="1114" y="222" text-anchor="end" font-size="14" font-weight="800" fill="#c92a2a">3.6%</text>
+        </g>
+
+        <!-- ===== 解法 7 类 ===== -->
+        <g font-size="12.5">
+          <rect x="900" y="348" width="230" height="36" rx="7" fill="#eafaf3" stroke="#96e6c3"/>
+          <text x="916" y="363" font-weight="700" fill="#1a1d24">行动自救（辞职/躺/运动）</text>
+          <text x="1114" y="371" text-anchor="end" font-size="14" font-weight="800" fill="#0a7f5a">6.9%</text>
+
+          <rect x="900" y="390" width="230" height="36" rx="7" fill="#eafaf3" stroke="#96e6c3"/>
+          <text x="916" y="405" font-weight="700" fill="#1a1d24">寻求支持（抱抱/陪伴/倾诉）</text>
+          <text x="1114" y="413" text-anchor="end" font-size="14" font-weight="800" fill="#0a7f5a">4.0%</text>
+
+          <rect x="900" y="432" width="230" height="36" rx="7" fill="#eafaf3" stroke="#96e6c3"/>
+          <text x="916" y="447" font-weight="700" fill="#1a1d24">认知重构 / 自我和解</text>
+          <text x="1114" y="455" text-anchor="end" font-size="14" font-weight="800" fill="#0a7f5a">3.2%</text>
+
+          <rect x="900" y="474" width="230" height="36" rx="7" fill="#eafaf3" stroke="#96e6c3"/>
+          <text x="916" y="489" font-weight="700" fill="#1a1d24">关系与情绪价值</text>
+          <text x="1114" y="497" text-anchor="end" font-size="14" font-weight="800" fill="#0a7f5a">3.2%</text>
+
+          <rect x="900" y="516" width="230" height="36" rx="7" fill="#f1f3f5" stroke="#dee2e6"/>
+          <text x="916" y="531" font-weight="700" fill="#1a1d24">内容消费疗愈（猫/歌/风景）</text>
+          <text x="1114" y="539" text-anchor="end" font-size="14" font-weight="800" fill="#495057">2.3%</text>
+
+          <rect x="900" y="558" width="230" height="36" rx="7" fill="#f1f3f5" stroke="#dee2e6"/>
+          <text x="916" y="573" font-weight="700" fill="#1a1d24">情绪宣泄 / 表达</text>
+          <text x="1114" y="581" text-anchor="end" font-size="14" font-weight="800" fill="#495057">1.8%</text>
+        </g>
+
+        <!-- 底部说明带 -->
+        <rect x="30" y="466" width="200" height="130" rx="8" fill="#fafbfc" stroke="#e6e8ec"/>
+        <text x="46" y="488" font-size="12" font-weight="800" fill="#1a1d24">高频成因词 TOP8</text>
+        <text x="46" y="507" font-size="11.5" fill="#5a6170">朋友 3,880 · 不知道 3,072 · 一个人 2,987</text>
+        <text x="46" y="524" font-size="11.5" fill="#5a6170">上班 2,142 · 结婚 1,612 · 怎么办 1,510</text>
+        <text x="46" y="541" font-size="11.5" fill="#5a6170">以后 1,499 · 父母 1,397 · 毕业 1,323</text>
+        <text x="46" y="562" font-size="11.5" fill="#5a6170">意义 1,144 · 工资 1,105 · 选择 1,093</text>
+        <text x="46" y="583" font-size="10.5" fill="#8b929f">「一个人 / 朋友」合计 6,867 条 ——</text>
+        <text x="46" y="596" font-size="10.5" fill="#8b929f">指向的是关系缺失，不是物理独处</text>
+
+        <rect x="440" y="466" width="240" height="130" rx="8" fill="#fafbfc" stroke="#e6e8ec"/>
+        <text x="456" y="488" font-size="12" font-weight="800" fill="#1a1d24">关键因果读数</text>
+        <text x="456" y="508" font-size="11.5" fill="#5a6170">学业考试 → 学业职场 <tspan font-weight="800" fill="#1a1d24">1,261</tspan></text>
+        <text x="456" y="525" font-size="11.5" fill="#5a6170">工作职场 → 压力疲惫 <tspan font-weight="800" fill="#1a1d24">1,117</tspan></text>
+        <text x="456" y="542" font-size="11.5" fill="#5a6170">人际社交 → 孤独疏离 <tspan font-weight="800" fill="#1a1d24">2,085</tspan></text>
+        <text x="456" y="559" font-size="11.5" fill="#5a6170">未来不确定 → 迷茫无意义 <tspan font-weight="800" fill="#1a1d24">1,602</tspan></text>
+        <text x="456" y="576" font-size="11.5" fill="#5a6170">婚恋家庭 → 婚恋家庭 <tspan font-weight="800" fill="#1a1d24">2,373</tspan></text>
+        <text x="456" y="593" font-size="10.5" fill="#8b929f">成因 → 情绪 共现条数（评论）</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i style="background:#fff4e6;border:1px solid #ffc078"></i>主要成因（&gt;4%）</span>
+      <span><i style="background:#f1f3f5;border:1px solid #dee2e6"></i>次要成因（&lt;3%）</span>
+      <span><i style="background:#4C6EF5"></i>主情绪</span>
+      <span><i style="background:#f8f0f0;border:1px solid #f3c2c2"></i>后果（外化）</span>
+      <span><i style="background:#eafaf3;border:1px solid #96e6c3"></i>解法（应对）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 TOP6 链路卡 ============ -->
+<section>
+  <div class="sh"><span class="no">5</span><h2>TOP6 情绪逐个拆解：怎么来的 → 变成什么 → 怎么解决</h2></div>
+  <p class="sd">每条链路的百分比 = 该类评论中命中该成因 / 后果 / 解法的比例。</p>
+  <div class="chains">
+
+    <!-- 1 抑郁低落 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c1)">
+        <div class="nm">抑郁低落<small>综合热度 No.1</small></div>
+        <div class="ct">15,915 条评论<br>视频 280 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">未来不确定<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>13.1%</b><br>2,085</span></div>
+            <div class="mi"><span class="mn">人际社交<span class="mt"><i style="width:92%;background:var(--warm)"></i></span></span><span class="mv"><b>12.1%</b><br>1,922</span></div>
+            <div class="mi"><span class="mn">婚恋家庭<span class="mt"><i style="width:47%;background:var(--warm)"></i></span></span><span class="mv"><b>6.1%</b><br>969</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">生理反应（流泪/哭）<span class="mt"><i style="width:100%;background:#e03131"></i></span></span><span class="mv"><b>67.0%</b><br>10,656</span></div>
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:13%;background:#e03131"></i></span></span><span class="mv"><b>8.9%</b><br>1,414</span></div>
+            <div class="mi"><span class="mn">表达求助<span class="mt"><i style="width:11%;background:#e03131"></i></span></span><span class="mv"><b>7.3%</b><br>1,155</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">寻求支持<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>6.2%</b><br>988</span></div>
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:85%;background:var(--ok)"></i></span></span><span class="mv"><b>5.3%</b><br>844</span></div>
+            <div class="mi"><span class="mn">情绪宣泄<span class="mt"><i style="width:73%;background:var(--ok)"></i></span></span><span class="mv"><b>4.5%</b><br>722</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>成因以未来不确定（13.1%）与人际社交（12.1%）为主；外化以生理反应类表达为主（67.0%，其中"流泪/哭"占多数）；应对取向上寻求支持（6.2%）略高于行动自救（5.3%）与情绪宣泄（4.5%）。
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 治愈向上 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c2)">
+        <div class="nm">治愈向上<small>综合热度 No.2 · 传播力 No.1</small></div>
+        <div class="ct">7,117 条评论<br>视频 250 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">未来不确定<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>9.9%</b><br>704</span></div>
+            <div class="mi"><span class="mn">人际社交<span class="mt"><i style="width:97%;background:var(--warm)"></i></span></span><span class="mv"><b>9.6%</b><br>682</span></div>
+            <div class="mi"><span class="mn">婚恋家庭<span class="mt"><i style="width:86%;background:var(--warm)"></i></span></span><span class="mv"><b>8.5%</b><br>606</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:100%;background:#12B886"></i></span></span><span class="mv"><b>8.5%</b><br>604</span></div>
+            <div class="mi"><span class="mn">生理反应（喜极而泣）<span class="mt"><i style="width:77%;background:#12B886"></i></span></span><span class="mv"><b>6.5%</b><br>464</span></div>
+            <div class="mi"><span class="mn">行为退缩<span class="mt"><i style="width:35%;background:#12B886"></i></span></span><span class="mv"><b>3.0%</b><br>210</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">关系与情绪价值<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>8.4%</b><br>598</span></div>
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:84%;background:var(--ok)"></i></span></span><span class="mv"><b>7.1%</b><br>503</span></div>
+            <div class="mi"><span class="mn">内容消费疗愈<span class="mt"><i style="width:67%;background:var(--ok)"></i></span></span><span class="mv"><b>5.6%</b><br>398</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>该类成因排序与抑郁低落类一致（未来不确定 9.9%、人际社交 9.6%、婚恋家庭 8.5%），<b>成因构成未随情绪类别改变</b>；应对取向以关系与情绪价值（8.4%）为首。
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 学业职场 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c3)">
+        <div class="nm">学业职场<small>综合热度 No.3</small></div>
+        <div class="ct">4,806 条评论<br>视频 256 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">学业考试<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>35.7%</b><br>1,718</span></div>
+            <div class="mi"><span class="mn">工作职场<span class="mt"><i style="width:81%;background:var(--warm)"></i></span></span><span class="mv"><b>29.1%</b><br>1,399</span></div>
+            <div class="mi"><span class="mn">未来不确定<span class="mt"><i style="width:43%;background:var(--warm)"></i></span></span><span class="mv"><b>15.2%</b><br>730</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">生理反应<span class="mt"><i style="width:100%;background:#F59F00"></i></span></span><span class="mv"><b>14.8%</b><br>710</span></div>
+            <div class="mi"><span class="mn">行为退缩<span class="mt"><i style="width:82%;background:#F59F00"></i></span></span><span class="mv"><b>12.0%</b><br>579</span></div>
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:51%;background:#F59F00"></i></span></span><span class="mv"><b>7.6%</b><br>365</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>15.6%</b><br>751</span></div>
+            <div class="mi"><span class="mn">寻求支持<span class="mt"><i style="width:17%;background:var(--ok)"></i></span></span><span class="mv"><b>2.7%</b><br>128</span></div>
+            <div class="mi"><span class="mn">认知重构<span class="mt"><i style="width:16%;background:var(--ok)"></i></span></span><span class="mv"><b>2.5%</b><br>122</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>成因集中度最高（学业考试 35.7% + 工作职场 29.1% = 64.8%）；应对取向中行动自救占 15.6%（六类最高），寻求支持仅 2.7%（六类最低），<b>取向偏行动而非陪伴</b>。
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 焦虑 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c4)">
+        <div class="nm">焦虑<small>综合热度 No.4</small></div>
+        <div class="ct">4,480 条评论<br>视频 178 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">未来不确定<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>22.8%</b><br>1,021</span></div>
+            <div class="mi"><span class="mn">身心健康/作息<span class="mt"><i style="width:89%;background:var(--warm)"></i></span></span><span class="mv"><b>20.4%</b><br>913</span></div>
+            <div class="mi"><span class="mn">人际社交<span class="mt"><i style="width:49%;background:var(--warm)"></i></span></span><span class="mv"><b>11.2%</b><br>501</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">生理反应<span class="mt"><i style="width:100%;background:#FA5252"></i></span></span><span class="mv"><b>29.2%</b><br>1,306</span></div>
+            <div class="mi"><span class="mn">表达求助<span class="mt"><i style="width:43%;background:#FA5252"></i></span></span><span class="mv"><b>12.5%</b><br>560</span></div>
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:31%;background:#FA5252"></i></span></span><span class="mv"><b>9.0%</b><br>405</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>9.0%</b><br>401</span></div>
+            <div class="mi"><span class="mn">寻求支持<span class="mt"><i style="width:53%;background:var(--ok)"></i></span></span><span class="mv"><b>4.8%</b><br>214</span></div>
+            <div class="mi"><span class="mn">认知重构<span class="mt"><i style="width:46%;background:var(--ok)"></i></span></span><span class="mv"><b>4.1%</b><br>183</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>是六类中唯一身心健康类成因进入前二的情绪（20.4%）；表达求助类外化占 12.5%，为六类最高，<b>主动求解的倾向相对明显</b>。
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 压力疲惫 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c5)">
+        <div class="nm">压力疲惫<small>综合热度 No.5</small></div>
+        <div class="ct">3,049 条评论<br>视频 172 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">工作职场<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>36.6%</b><br>1,117</span></div>
+            <div class="mi"><span class="mn">身心健康/作息<span class="mt"><i style="width:59%;background:var(--warm)"></i></span></span><span class="mv"><b>21.6%</b><br>658</span></div>
+            <div class="mi"><span class="mn">人际社交<span class="mt"><i style="width:25%;background:var(--warm)"></i></span></span><span class="mv"><b>9.0%</b><br>275</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">生理反应<span class="mt"><i style="width:100%;background:#7950F2"></i></span></span><span class="mv"><b>19.8%</b><br>604</span></div>
+            <div class="mi"><span class="mn">行为退缩<span class="mt"><i style="width:35%;background:#7950F2"></i></span></span><span class="mv"><b>6.9%</b><br>210</span></div>
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:31%;background:#7950F2"></i></span></span><span class="mv"><b>6.2%</b><br>190</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>13.4%</b><br>408</span></div>
+            <div class="mi"><span class="mn">寻求支持<span class="mt"><i style="width:29%;background:var(--ok)"></i></span></span><span class="mv"><b>3.9%</b><br>118</span></div>
+            <div class="mi"><span class="mn">内容消费疗愈<span class="mt"><i style="width:19%;background:var(--ok)"></i></span></span><span class="mv"><b>2.5%</b><br>76</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>成因集中度最高且指向工作职场（36.6%）；次情绪 TOP1 为躺平摆烂（8.1%）；应对取向中行动自救占 13.4%，词条以辞职、躺平、休息为主。
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 婚恋家庭 -->
+    <div class="ch">
+      <div class="ch-hd" style="background:var(--c6)">
+        <div class="nm">婚恋家庭<small>综合热度 No.6</small></div>
+        <div class="ct">3,492 条评论<br>视频 145 条</div>
+      </div>
+      <div class="ch-bd">
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--warm)"><span class="dot" style="background:var(--warm)"></span>怎么来的</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">婚恋家庭（自因）<span class="mt"><i style="width:100%;background:var(--warm)"></i></span></span><span class="mv"><b>76.4%</b><br>2,668</span></div>
+            <div class="mi"><span class="mn">人际社交<span class="mt"><i style="width:25%;background:var(--warm)"></i></span></span><span class="mv"><b>19.2%</b><br>670</span></div>
+            <div class="mi"><span class="mn">未来不确定<span class="mt"><i style="width:16%;background:var(--warm)"></i></span></span><span class="mv"><b>12.1%</b><br>423</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:#c92a2a"><span class="dot" style="background:#c92a2a"></span>变成什么</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">生理反应<span class="mt"><i style="width:100%;background:#E64980"></i></span></span><span class="mv"><b>8.0%</b><br>280</span></div>
+            <div class="mi"><span class="mn">共鸣传播<span class="mt"><i style="width:95%;background:#E64980"></i></span></span><span class="mv"><b>7.6%</b><br>267</span></div>
+            <div class="mi"><span class="mn">表达求助<span class="mt"><i style="width:36%;background:#E64980"></i></span></span><span class="mv"><b>2.9%</b><br>102</span></div>
+          </div>
+        </div>
+        <div class="ch-blk">
+          <div class="blk-t" style="color:var(--ok)"><span class="dot" style="background:var(--ok)"></span>怎么解决</div>
+          <div class="mini">
+            <div class="mi"><span class="mn">关系与情绪价值<span class="mt"><i style="width:100%;background:var(--ok)"></i></span></span><span class="mv"><b>15.3%</b><br>534</span></div>
+            <div class="mi"><span class="mn">行动自救<span class="mt"><i style="width:35%;background:var(--ok)"></i></span></span><span class="mv"><b>5.4%</b><br>188</span></div>
+            <div class="mi"><span class="mn">寻求支持<span class="mt"><i style="width:26%;background:var(--ok)"></i></span></span><span class="mv"><b>4.0%</b><br>138</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);background:#f8f9fb;border-radius:7px;padding:10px 12px;line-height:1.6">
+          <b>结构：</b>成因 76.4% 指向自身议题，<b>复合率在六类中最低</b>（次情绪最高项仅 4.8%）；外化以共鸣传播为主（7.6%），表达求助占 2.9%，<b>共鸣高于求解</b>。
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 6 供需缺口 ============ -->
+<section>
+  <div class="sh"><span class="no">6</span><h2>解法供需缺口：内容在给什么 vs 用户在要什么</h2></div>
+  <p class="sd">对比「视频侧解法结构」（创作者供给）与「评论侧解法结构」（用户真实需求），两者各自归一化后相减。正值=供不应求，负值=供给过剩。</p>
+  <div class="card">
+    <div class="axis">
+      <span class="a-l">解法类别</span>
+      <span class="a-m"><span>← 供给不足（缺口）</span><span>供给过剩 →</span></span>
+      <span></span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">寻求支持</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:50%;width:22.0%;background:var(--warn)"></div></div>
+      <span class="gv short">+13.2pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">行动自救</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:50%;width:8.5%;background:var(--warn)"></div></div>
+      <span class="gv short">+5.1pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">关系与情绪价值</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:50%;width:7.8%;background:var(--warn)"></div></div>
+      <span class="gv short">+4.7pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">认知重构/和解</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:50%;width:7.0%;background:var(--warn)"></div></div>
+      <span class="gv short">+4.2pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">情绪宣泄/表达</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:50%;width:1.7%;background:#f59f00"></div></div>
+      <span class="gv short">+1.0pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">心态/哲学化</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:17.5%;width:32.5%;background:#868e96"></div></div>
+      <span class="gv over">−19.5pp</span>
+    </div>
+    <div class="gap-row">
+      <span class="gl">内容消费疗愈</span>
+      <div class="gap-track"><div class="gap-zero"></div><div class="gap-bar" style="left:35.7%;width:14.3%;background:#868e96"></div></div>
+      <span class="gv over">−8.6pp</span>
+    </div>
+    <div class="ins">
+      <h4>结构对照下的四点观测</h4>
+      <ul>
+        <li><b>「心态/哲学化」在内容侧占解法供给的 25.0%，在评论侧仅占需求结构的 5.5%，两者相差 19.5 个百分点</b>，是全部七类中差距最大的一项，方向为内容侧高于评论侧。</li>
+        <li><b>「寻求支持」的差额为 +13.2pp，方向相反</b>：评论侧占需求结构 17.7%，内容侧仅占供给结构 4.5%。评论侧该类的代表表达为"抱抱"（1,595 条，解法词 TOP1）、"安慰"（707 条）、"倾诉"（422 条）。</li>
+        <li><b>两类的性质差异：</b>心态类内容以观点陈述为主，可标准化生产、边际成本较低；支持类内容指向陪伴与被理解，形态上更接近服务而非商品。这一性质差异可能部分解释了上述结构差，但需另行验证。</li>
+        <li><b>其余各项差额相对较小：</b>行动自救 +5.1pp、关系与情绪价值 +4.7pp、认知重构 +4.2pp、情绪宣泄 +1.0pp、内容消费疗愈 −8.6pp。</li>
+      </ul>
+    </div>
+    <div class="note">口径说明：视频侧统计的是<b>视频文案+话题标签</b>命中解法词（n=2,256），评论侧统计的是<b>评论内容</b>命中解法词（n=84,429）。两侧基数不可直接比绝对值，故各自归一化后再比较结构占比。</div>
+  </div>
+</section>
+
+<!-- ============ 7 结论 ============ -->
+<section>
+  <div class="sh"><span class="no">7</span><h2>结论：年轻人的情绪，前因后果是什么</h2></div>
+  <div class="card">
+    <h3>主要链路的形态</h3>
+    <div style="background:#f8f9fb;border:1px solid var(--line);border-radius:9px;padding:18px 20px;font-size:14px;line-height:1.9;text-align:center">
+      <b style="color:var(--warm)">未来不确定 · 人际社交</b> → <b style="color:var(--c1)">抑郁低落（评论侧 18.9%）</b> → <b style="color:#c92a2a">生理反应类表达 67.0% · 共鸣传播 8.9%</b> → <b style="color:var(--ok)">寻求支持 6.2% · 行动自救 5.3%</b>
+    </div>
+
+    <h3 style="margin-top:22px">四条观测结论</h3>
+    <table>
+      <thead><tr><th style="width:150px">结论</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>成因排序中，关系类先于经济类</b></td>
+          <td>成因前两位为未来不确定（10.7%）与人际社交（9.6%）；高频词中「朋友」3,880 条、「一个人」2,987 条，合计 6,867 条，约为「工资」1,105 条的 6 倍。经济压力类成因占 2.5%，排第 7。两类成因在评论中的出现强度存在差异。</td>
+        </tr>
+        <tr>
+          <td><b>焦虑与内耗的伴生强于与抑郁的伴生</b></td>
+          <td>焦虑类视频的次情绪中，内耗占 20.2%、抑郁低落占 16.3%。焦虑类评论的表达求助占 12.5%，为六类最高，高于治愈向上类（1.8%）。</td>
+        </tr>
+        <tr>
+          <td><b>抑郁低落类内容带有修复取向的伴生标签</b></td>
+          <td>该类次情绪 TOP1 为治愈向上（12.9%）；该类内容平均点赞 30.4 万、总互动 1.17 亿，在各类中居前。负面情绪内容与修复取向标签在同一条内容上并存的比例不低。</td>
+        </tr>
+        <tr>
+          <td><b>内容侧与评论侧的应对结构存在差异</b></td>
+          <td>见第 6 节。心态/哲学化一项内容侧高于评论侧 19.5 个百分点，寻求支持一项评论侧高于内容侧 13.2 个百分点，方向相反且差额均较大。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>方法说明与局限：</b>①因果归类采用<b>中文关键词词典匹配</b>（成因 8 类 / 解法 7 类 / 后果 4 类），非人工标注，存在一词多义误判（如"朋友"既可能是成因也可能是解法），结论仅供趋势参考。②「生理反应」类占比偏高（抑郁低落 67.0%），主因是抖音评论区大量使用"流泪/哭"表情化表达，该指标<b>不宜作为真实的生理痛苦强度解读</b>。③因果方向由<b>文本共现</b>推得，属相关性推断，非严格因果识别。④所有互动数为采集时刻（2026-10-15）快照。
+    </div>
+  </div>
+</section>
+
+<footer>
+  数据来源：抖音「年轻人情绪」话题采集（2,256 条视频 / 84,429 条评论，2026-10-15）｜分析层：情绪词典分类（原表）+ 因果词典挖掘（本报告新增）｜生成于 2026-10-18
+</footer>
+
+</div>
+</body>
+</html>

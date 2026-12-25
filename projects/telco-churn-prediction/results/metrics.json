@@ -1,0 +1,72 @@
+{
+  "n_rows": 7032,
+  "n_cols": 19,
+  "churn_rate": 0.26578498293515357,
+  "n_churn": 1869,
+  "n_nochurn": 5163,
+  "missing_total": 0,
+  "duplicates": 50,
+  "n_rows_after_dedup": 6982,
+  "n_base_features": 18,
+  "n_eng_features": 36,
+  "n_new_features": 18,
+  "n_train": 5585,
+  "n_test": 1397,
+  "baseline_auc": 0.5,
+  "逻辑回归_auc": 0.8365666487404173,
+  "逻辑回归_pr_auc": 0.635659548706356,
+  "逻辑回归_f1": 0.6206896551724138,
+  "逻辑回归_recall": 0.7560975609756098,
+  "逻辑回归_precision": 0.5264150943396226,
+  "随机森林_auc": 0.826625489017536,
+  "随机森林_pr_auc": 0.620329794280279,
+  "随机森林_f1": 0.6086956521739131,
+  "随机森林_recall": 0.6829268292682927,
+  "随机森林_precision": 0.5490196078431373,
+  "梯度提升_auc": 0.828397024242616,
+  "梯度提升_pr_auc": 0.6173961569158641,
+  "梯度提升_f1": 0.615568862275449,
+  "梯度提升_recall": 0.6964769647696477,
+  "梯度提升_precision": 0.5515021459227468,
+  "best_model": "逻辑回归",
+  "confusion_matrix": [
+    [
+      777,
+      251
+    ],
+    [
+      90,
+      279
+    ]
+  ],
+  "top_features": [
+    "ValuePerService",
+    "Contract",
+    "NetProtection",
+    "Contract_x_Monthly",
+    "MonthlyToTotal",
+    "EstimatedMonths",
+    "RiskCount",
+    "LogTotalCharges",
+    "TotalCharges",
+    "MonthlyCharges"
+  ],
+  "top_permutation_features": [
+    "Contract",
+    "Internet_x_Monthly",
+    "TotalCharges",
+    "Contract_x_Monthly",
+    "tenure",
+    "MonthlyToTotal",
+    "EstimatedMonths",
+    "LoyaltyScore",
+    "PhoneService",
+    "InternetService"
+  ],
+  "逻辑回归_auc_base": 0.8320666329231385,
+  "逻辑回归_auc_full": 0.8365666487404173,
+  "随机森林_auc_base": 0.8261931500637962,
+  "随机森林_auc_full": 0.826625489017536,
+  "梯度提升_auc_base": 0.824938312612698,
+  "梯度提升_auc_full": 0.828397024242616
+}

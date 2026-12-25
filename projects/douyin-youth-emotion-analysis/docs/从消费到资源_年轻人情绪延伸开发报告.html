@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年轻人情绪的日历节律与存量属性 · 延伸分析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --line2:#f0f1f4;
+  --t1:#1a1d24; --t2:#5a6170; --t3:#8b929f;
+  --teal:#0F6E56; --tealbg:#eafaf3; --tealline:#96e6c3;
+  --amber:#BA7517; --amberbg:#faf3e6; --amberline:#f5d9a8;
+  --blue:#185FA5; --bluebg:#e8f1fa; --blueline:#a8c8e8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;padding:36px 20px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{margin-bottom:30px}
+.hd .kicker{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:700;margin-bottom:10px}
+.hd h1{font-size:29px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+.hd .sub{font-size:14px;color:var(--t2);max-width:880px;line-height:1.75}
+.hd .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 13px;font-size:12px;color:var(--t2)}
+.chip b{color:var(--t1);font-weight:700}
+section{margin-bottom:38px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh .no{font-size:12px;font-weight:800;color:#fff;background:var(--t1);width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sh h2{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.sd{font-size:13px;color:var(--t2);margin:0 0 16px 36px;max-width:900px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.card+.card{margin-top:14px}
+.card h3{font-size:15px;font-weight:800;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.card h3 small{display:block;font-size:12px;color:var(--t3);font-weight:400;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:700;color:var(--t2);font-size:12px;padding:9px 10px;border-bottom:2px solid var(--line);background:#fafbfc;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--t1)}
+tr:last-child td{border-bottom:none}
+td.dim{color:var(--t3)}
+td.num{font-variant-numeric:tabular-nums}
+.up{color:#c92a2a;font-weight:700}
+.dn{color:var(--teal);font-weight:700}
+.note{font-size:12px;color:var(--t3);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6}
+.obs{background:#f8f9fb;border-left:3px solid var(--t3);border-radius:0 8px 8px 0;padding:13px 16px;margin-top:14px;font-size:13px;color:var(--t2);line-height:1.75}
+.obs b{color:var(--t1)}
+.obs .lb{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--t3);display:block;margin-bottom:5px}
+.ins{background:var(--bluebg);border:1px solid var(--blueline);border-radius:10px;padding:16px 18px;margin-top:14px}
+.ins h4{font-size:13.5px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.ins ul{list-style:none;font-size:13px;color:#33405a}
+.ins li{padding:4px 0 4px 16px;position:relative;line-height:1.65}
+.ins li:before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.ins li b{color:var(--t1)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:6px}
+.kpi .k{background:#fafbfc;border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+.kpi .k .n{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi .k .t{font-size:12px;color:var(--t2);margin-top:2px;line-height:1.55}
+.spark{display:flex;align-items:flex-end;gap:2px;height:96px;margin:14px 0 4px;padding-bottom:1px;border-bottom:1px solid var(--line)}
+.spark .sbar{flex:1;position:relative;border-radius:2px 2px 0 0;min-height:1px}
+.spark-x{display:flex;gap:2px;font-size:9.5px;color:var(--t3)}
+.spark-x span{flex:1;text-align:center}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.dual{grid-template-columns:1fr}}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--t2);margin-top:10px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--t3);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <div class="kicker">EXTENDED ANALYSIS · CALENDAR &amp; STOCK</div>
+  <h1>年轻人情绪的日历节律与存量属性</h1>
+  <div class="sub">本文延续前一份报告的因果框架，做两件事：一是把时间维度拆到日型、星期、节日、小时×日型、月度五个层级，观察情绪在日历上的分布形态；二是把情绪从「被消费的对象」重新放置到「存量」的位置上，观察它的储量、品位、状态与再生特征。全文以数据呈现为主，推论置于观测之后。</div>
+  <div class="meta">
+    <span class="chip">评论样本 <b>84,429</b></span>
+    <span class="chip">时间跨度 <b>2023-11 ~ 2026-10</b></span>
+    <span class="chip">日历分组 <b>工作日 / 周末 / 法定节假日 / 节前后</b></span>
+    <span class="chip">情绪口径 <b>官方 9 类负向 + 2 类修复</b></span>
+  </div>
+</div>
+
+<!-- ===== 1 时间：总量 ===== -->
+<section>
+  <div class="sh"><span class="no">1</span><h2>时间维度：情绪总量的日历弹性很低</h2></div>
+  <p class="sd">先把最"粗"的一层做实：不同日型之间，情绪的总体水平差多少。这里用两个量——负向占比（9 类负向情绪主类占比）与情绪净指数（修复类占比 − 负向占比）。</p>
+  <div class="card">
+    <h3>1.1 日型 × 情绪总体水平<small>工作日 / 周末 / 法定节假日 / 节前一周 / 节后一周；全样本 n=84,429</small></h3>
+    <table>
+      <thead><tr><th>日型</th><th>评论数</th><th>负向占比</th><th>治愈+成长</th><th>情绪净指数</th><th>与工作日之差</th></tr></thead>
+      <tbody>
+        <tr><td>节后一周</td><td class="num">11,919</td><td class="num">49.7%</td><td class="num">10.1%</td><td class="num"><b>−39.5</b></td><td class="num up">−2.0</td></tr>
+        <tr><td>周末</td><td class="num">15,080</td><td class="num">48.7%</td><td class="num">10.9%</td><td class="num">−37.8</td><td class="num">−0.3</td></tr>
+        <tr><td>工作日</td><td class="num">38,700</td><td class="num">48.2%</td><td class="num">10.6%</td><td class="num">−37.5</td><td class="num dim">基准</td></tr>
+        <tr><td>法定节假日</td><td class="num">9,056</td><td class="num">48.6%</td><td class="num">11.1%</td><td class="num">−37.5</td><td class="num">0.0</td></tr>
+        <tr><td>节前一周</td><td class="num">9,674</td><td class="num">48.0%</td><td class="num">11.5%</td><td class="num"><b>−36.5</b></td><td class="num dn">+1.0</td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      五种日型的净指数全部落在 <b>−36.5 ~ −39.5</b> 之间，极差 3.0 个百分点；负向占比极差仅 1.7 个百分点。工作日、周末、法定节假日三者几乎重合（−37.5 / −37.8 / −37.5）。<br>
+      这说明情绪的负向水平<b>对日历安排不敏感</b>——它不像"节后综合征"那样随假期起伏，而更像一个长期存在的稳定底噪。相对而言，<b>节前一周略好、节后一周略差</b>，方向一致但幅度都很小。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1.2 星期 × 情绪总体水平<small>周一至周日分别统计</small></h3>
+    <table>
+      <thead><tr><th>星期</th><th>评论数</th><th>负向占比</th><th>治愈+成长</th><th>情绪净指数</th><th>组内排位</th></tr></thead>
+      <tbody>
+        <tr><td>周一</td><td class="num">12,278</td><td class="num">47.7%</td><td class="num">10.8%</td><td class="num">−37.0</td><td>最好</td></tr>
+        <tr><td>周六</td><td class="num">12,222</td><td class="num">48.8%</td><td class="num">11.6%</td><td class="num">−37.2</td><td>2</td></tr>
+        <tr><td>周四</td><td class="num">11,998</td><td class="num">47.9%</td><td class="num">10.5%</td><td class="num">−37.4</td><td>3</td></tr>
+        <tr><td>周五</td><td class="num">11,125</td><td class="num">49.0%</td><td class="num">11.3%</td><td class="num">−37.7</td><td>4</td></tr>
+        <tr><td>周日</td><td class="num">12,673</td><td class="num">49.0%</td><td class="num">11.0%</td><td class="num">−38.0</td><td>5</td></tr>
+        <tr><td>周三</td><td class="num">11,901</td><td class="num">48.4%</td><td class="num">10.1%</td><td class="num">−38.3</td><td>6</td></tr>
+        <tr><td>周二</td><td class="num">12,232</td><td class="num">48.8%</td><td class="num">10.2%</td><td class="num">−38.6</td><td>最差</td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      周内波动同样微弱（极差 1.6 个百分点）。值得注意的是排序本身：<b>周一反而是七日中最好的一天</b>，周二最差；周日（−38.0）也低于周六（−37.2）。常见的"周一最疲惫""周日夜晚焦虑"这类预期，在这批数据里没有得到总量层面的支持——<b>周内节律主要体现在评论的活跃节奏上，而非情绪的正负水平上。</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1.3 总量不敏感，但结构敏感：节日内部的情绪构成差异<small>括号内为相对工作日基准的差值（百分点）；仅列样本 ≥300 的假期</small></h3>
+    <table>
+      <thead><tr><th>假期</th><th>样本</th><th>净指数</th><th>婚恋家庭</th><th>抑郁低落</th><th>孤独疏离</th><th>焦虑</th><th>学业职场</th><th>经济焦虑</th><th>治愈向上</th></tr></thead>
+      <tbody>
+        <tr><td><b>五一</b></td><td class="num">990</td><td class="num"><b style="color:var(--teal)">−29.7</b></td><td class="num">6.3 <span class="up">+2.6</span></td><td class="num">17.9 <span class="dn">−0.9</span></td><td class="num">2.4 <span class="dn">−1.5</span></td><td class="num">3.4 <span class="dn">−1.7</span></td><td class="num">3.4 <span class="dn">−2.5</span></td><td class="num">6.1 <span class="up">+1.2</span></td><td class="num">13.2 <span class="up">+4.9</span></td></tr>
+        <tr><td>清明</td><td class="num">490</td><td class="num">−37.3</td><td class="num">7.1 <span class="up">+3.5</span></td><td class="num">16.3 <span class="dn">−2.5</span></td><td class="num">3.7 <span class="dn">−0.3</span></td><td class="num">5.3 <span class="up">+0.1</span></td><td class="num">5.5 <span class="dn">−0.4</span></td><td class="num">6.7 <span class="up">+1.9</span></td><td class="num">10.0 <span class="up">+1.6</span></td></tr>
+        <tr><td>中秋</td><td class="num">1,018</td><td class="num">−37.7</td><td class="num">5.7 <span class="up">+2.0</span></td><td class="num">18.6 <span class="dn">−0.3</span></td><td class="num">3.4 <span class="dn">−0.5</span></td><td class="num">6.1 <span class="up">+0.9</span></td><td class="num">5.8 <span class="dn">−0.1</span></td><td class="num">3.7 <span class="dn">−1.1</span></td><td class="num">8.2 <span class="dn">−0.2</span></td></tr>
+        <tr><td>国庆</td><td class="num">3,524</td><td class="num">−38.5</td><td class="num">3.5 <span class="dn">−0.2</span></td><td class="num">19.5 <span class="up">+0.6</span></td><td class="num">3.1 <span class="dn">−0.9</span></td><td class="num">5.5 <span class="up">+0.3</span></td><td class="num">4.9 <span class="dn">−1.1</span></td><td class="num">4.4 <span class="dn">−0.4</span></td><td class="num">7.6 <span class="dn">−0.7</span></td></tr>
+        <tr><td>春节</td><td class="num">1,667</td><td class="num">−38.6</td><td class="num">7.9 <span class="up">+4.2</span></td><td class="num">19.1 <span class="up">+0.3</span></td><td class="num">3.1 <span class="dn">−0.9</span></td><td class="num">5.3 <span class="up">+0.1</span></td><td class="num">4.3 <span class="dn">−1.6</span></td><td class="num">4.4 <span class="dn">−0.5</span></td><td class="num">9.1 <span class="up">+0.7</span></td></tr>
+        <tr><td>国庆中秋<br><span style="font-size:11px;color:var(--t3)">（2025 合并假期）</span></td><td class="num">567</td><td class="num">−38.8</td><td class="num">2.5 <span class="dn">−1.2</span></td><td class="num">21.0 <span class="up">+2.2</span></td><td class="num">4.1 <span class="up">+0.1</span></td><td class="num">6.3 <span class="up">+1.2</span></td><td class="num">4.6 <span class="dn">−1.3</span></td><td class="num">2.8 <span class="dn">−2.0</span></td><td class="num">9.3 <span class="up">+1.0</span></td></tr>
+        <tr><td><b>端午</b></td><td class="num">560</td><td class="num"><b class="up">−39.8</b></td><td class="num">3.8 <span class="up">+0.1</span></td><td class="num">15.4 <span class="dn">−3.5</span></td><td class="num">5.5 <span class="up">+1.6</span></td><td class="num">9.3 <span class="up">+4.1</span></td><td class="num">3.8 <span class="dn">−2.2</span></td><td class="num">2.9 <span class="dn">−2.0</span></td><td class="num">9.8 <span class="up">+1.4</span></td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      总量层面的"放假效应"很小，但<b>情绪的科目构成随假期类型明显重组</b>：<br>
+      ① <b>具有家庭团聚属性的假期</b>（春节 +4.2、清明 +3.5、中秋 +2.0、五一 +2.6），婚恋家庭类情绪显著上升；同期学业职场类普遍下降（−1.6 ~ −2.5）。<b>总量基本不变，压力只是从一个科目转移到了另一个科目。</b><br>
+      ② <b>五一是唯一净指数明显改善的假期</b>（−29.7，比工作日高 7.8）：治愈向上 +4.9、焦虑 −1.7、孤独 −1.5、学业职场 −2.5。它的特征是没有强家庭任务、以出行为主。<br>
+      ③ <b>端午则是反向的一极</b>（−39.8）：焦虑 +4.1、孤独 +1.6，而抑郁低落 −3.5。短假、无团聚属性、常与考试周期相邻。<br>
+      由此可以得到一个更细的推论：<b>假期对情绪的影响不由"是否放假"决定，而由假期所附带的社会任务结构决定。</b>同样是假期，五一的效应方向与端午相反。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2 时间：小时 × 日型 ===== -->
+<section>
+  <div class="sh"><span class="no">2</span><h2>小时维度：两条不同形状的曲线</h2></div>
+  <p class="sd">把 24 小时曲线按日型拆开，会看到白天几乎没有差别，差别集中在清晨——而且工作日与节假日的清晨峰值，形状并不一样。</p>
+  <div class="card">
+    <h3>2.1 24 小时负向占比 · 工作日 vs 节假日<small>纵轴统一为 40%–63%，便于比较形状</small></h3>
+    <div class="dual">
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--t2);margin-bottom:2px">工作日（n=38,700）</div>
+        <div class="spark">
+          <div class="sbar" style="height:58%;background:#85B7EB"></div>
+          <div class="sbar" style="height:62%;background:#85B7EB"></div>
+          <div class="sbar" style="height:83%;background:#378ADD"></div>
+          <div class="sbar" style="height:77%;background:#378ADD"></div>
+          <div class="sbar" style="height:75%;background:#378ADD"></div>
+          <div class="sbar" style="height:86%;background:#185FA5"></div>
+          <div class="sbar" style="height:61%;background:#85B7EB"></div>
+          <div class="sbar" style="height:48%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:39%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:46%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:31%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:18%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:24%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:21%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:10%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:34%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:24%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:18%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:19%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:27%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:40%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:39%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:41%;background:#85B7EB"></div>
+          <div class="sbar" style="height:57%;background:#378ADD"></div>
+        </div>
+        <div class="spark-x"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+        <div style="font-size:11.5px;color:var(--t3);margin-top:8px">峰值 <b style="color:var(--t1)">05:00（57.7%）</b>、02:00（57.1%）；谷值 <b style="color:var(--t1)">14:00（42.3%）</b>。清晨 05–06 时为一处独立凸起（57.7% / 52.5%），高于前后时段。</div>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--t2);margin-bottom:2px">法定节假日（n=9,056）</div>
+        <div class="spark">
+          <div class="sbar" style="height:74%;background:#85B7EB"></div>
+          <div class="sbar" style="height:73%;background:#85B7EB"></div>
+          <div class="sbar" style="height:83%;background:#378ADD"></div>
+          <div class="sbar" style="height:79%;background:#378ADD"></div>
+          <div class="sbar" style="height:100%;background:#185FA5"></div>
+          <div class="sbar" style="height:48%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:100%;background:#185FA5"></div>
+          <div class="sbar" style="height:41%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:18%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:19%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:10%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:15%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:34%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:0%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:27%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:15%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:30%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:34%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:24%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:33%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:28%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:61%;background:#378ADD"></div>
+          <div class="sbar" style="height:43%;background:#B5D4F4"></div>
+          <div class="sbar" style="height:52%;background:#85B7EB"></div>
+        </div>
+        <div class="spark-x"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+        <div style="font-size:11.5px;color:var(--t3);margin-top:8px">峰值 <b style="color:var(--t1)">06:00（62.7%）</b>、04:00（60.8%）；上午 08–11 时反而是全天最低区间（42–44%），与工作日的白天形态相反。</div>
+      </div>
+    </div>
+    <div class="lgd"><span><i style="background:#185FA5"></i>≥55%</span><span><i style="background:#378ADD"></i>50–55%</span><span><i style="background:#85B7EB"></i>45–50%</span><span><i style="background:#B5D4F4"></i>&lt;45%</span></div>
+    <div class="obs">
+      <span class="lb">观测</span>
+      两条曲线的<b>白天部分几乎重合</b>（均在 43–49% 区间），差异集中在清晨：<br>
+      ① <b>工作日的清晨凸起在 05–06 时</b>，紧邻通勤与开工时点；节假日的清晨峰推迟到 <b>04 时与 06 时</b>，且数值更高（60.8% / 62.7%）。<br>
+      ② 节假日上午 08–11 时降至全天最低（42–44%），低于同时段的工作日——形态上更接近"通宵后的清晨高、上午补休时回落"。<br>
+      ③ 两条曲线的形态差异提示：<b>清晨高值区在两种日型下可能对应不同的作息机制</b>，工作日一侧与次日安排相关，节假日一侧与入睡时间推迟相关。这一点在现有数据下无法进一步分离，需要结合个体作息数据验证。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2.2 各情绪的时段分布<small>括号内为该时段占比相对全站同时段基线的差值，控制"评论总量在夜间更多"的影响</small></h3>
+    <table>
+      <thead><tr><th>情绪</th><th>样本</th><th>分布最高的三个时段</th><th>占该情绪的比例</th><th>相对全站基线</th></tr></thead>
+      <tbody>
+        <tr><td>抑郁低落</td><td class="num">15,915</td><td>23 时 / 0 时 / 22 时</td><td class="num">9.2% / 8.4% / 8.3%</td><td class="num">+1.3 / +1.4 / +0.9</td></tr>
+        <tr><td>治愈向上</td><td class="num">7,117</td><td>23 时 / 22 时 / 0 时</td><td class="num">8.4% / 8.1% / 7.4%</td><td class="num">+0.5 / +0.7 / +0.4</td></tr>
+        <tr><td>学业职场</td><td class="num">4,806</td><td>23 时 / 0 时 / 22 时</td><td class="num">8.1% / 7.7% / 7.0%</td><td class="num">+0.2 / +0.6 / −0.4</td></tr>
+        <tr><td><b>焦虑</b></td><td class="num">4,480</td><td>0 时 / 23 时 / 22 时</td><td class="num">8.7% / 8.0% / 6.4%</td><td class="num"><b class="up">+1.6</b> / +0.2 / −1.0</td></tr>
+        <tr><td>压力疲惫</td><td class="num">3,049</td><td>23 时 / 0 时 / 22 时</td><td class="num">7.7% / 7.4% / 6.8%</td><td class="num">−0.1 / +0.4 / −0.6</td></tr>
+        <tr><td><b>婚恋家庭</b></td><td class="num">3,492</td><td>23 时 / <b>12 时</b> / 22 时</td><td class="num">6.6% / 6.5% / 6.2%</td><td class="num">−1.2 / <b class="up">+1.4</b> / −1.2</td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      多数情绪的分布高峰都落在 22–0 时，与全站的活跃节奏一致。剔除基线后仍有两个例外值得记录：<br>
+      ① <b>焦虑在 0 时的相对强度最高（+1.6）</b>，是六类情绪中"最偏夜"的一类；<br>
+      ② <b>婚恋家庭在 12 时（+1.4）出现一个例外峰</b>——它不像其他情绪那样集中在深夜，而在午间时段也有明显聚集。这类话题的发起时点，与其他情绪并不共享同一条节律。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 月度 ===== -->
+<section>
+  <div class="sh"><span class="no">3</span><h2>月度节律与学年节点</h2></div>
+  <p class="sd">2025 年之后样本量进入稳定区间（月均 2,000–9,000 条），此处以 2025-01 至 2026-10 为观察窗。注意 2026-10 数据截至 10 月 15 日，为半月样本。</p>
+  <div class="card">
+    <h3>3.1 各月情绪净指数<small>按净指数升序（负值越大表示负向相对更强）</small></h3>
+    <table>
+      <thead><tr><th>年月</th><th>样本</th><th>负向占比</th><th>治愈+成长</th><th>净指数</th><th>年月</th><th>样本</th><th>负向占比</th><th>治愈+成长</th><th>净指数</th></tr></thead>
+      <tbody>
+        <tr><td>2026-03</td><td class="num">3,778</td><td class="num">52.7%</td><td class="num">10.8%</td><td class="num"><b class="up">−41.9</b></td><td>2026-06</td><td class="num">4,815</td><td class="num">49.7%</td><td class="num">11.2%</td><td class="num">−38.5</td></tr>
+        <tr><td>2025-10</td><td class="num">1,889</td><td class="num">51.5%</td><td class="num">10.2%</td><td class="num">−41.3</td><td>2026-09</td><td class="num">9,241</td><td class="num">48.4%</td><td class="num">10.0%</td><td class="num">−38.4</td></tr>
+        <tr><td>2025-08</td><td class="num">2,417</td><td class="num">49.9%</td><td class="num">8.9%</td><td class="num">−41.0</td><td>2025-02</td><td class="num">563</td><td class="num">47.1%</td><td class="num">10.3%</td><td class="num">−36.8</td></tr>
+        <tr><td>2025-09</td><td class="num">1,907</td><td class="num">51.4%</td><td class="num">11.0%</td><td class="num">−40.4</td><td>2025-04</td><td class="num">940</td><td class="num">48.2%</td><td class="num">11.6%</td><td class="num">−36.6</td></tr>
+        <tr><td>2026-08</td><td class="num">8,089</td><td class="num">51.8%</td><td class="num">11.5%</td><td class="num">−40.3</td><td>2026-04</td><td class="num">3,836</td><td class="num">47.8%</td><td class="num">12.3%</td><td class="num">−35.5</td></tr>
+        <tr><td>2026-02</td><td class="num">3,876</td><td class="num">51.2%</td><td class="num">11.0%</td><td class="num">−40.2</td><td>2025-06</td><td class="num">797</td><td class="num">44.2%</td><td class="num">8.9%</td><td class="num">−35.3</td></tr>
+        <tr><td>2026-10<span class="dim">*</span></td><td class="num">8,823</td><td class="num">48.4%</td><td class="num">9.2%</td><td class="num">−39.2</td><td>2025-01</td><td class="num">643</td><td class="num">42.9%</td><td class="num">8.1%</td><td class="num">−34.8</td></tr>
+        <tr><td>2025-05</td><td class="num">1,082</td><td class="num">47.8%</td><td class="num">8.8%</td><td class="num">−39.0</td><td>2026-01</td><td class="num">2,868</td><td class="num">46.1%</td><td class="num">11.4%</td><td class="num">−34.7</td></tr>
+        <tr><td>2026-07</td><td class="num">6,522</td><td class="num">49.9%</td><td class="num">10.9%</td><td class="num">−39.0</td><td>2025-07</td><td class="num">1,675</td><td class="num">44.1%</td><td class="num">11.6%</td><td class="num">−32.5</td></tr>
+        <tr><td>2025-12</td><td class="num">2,041</td><td class="num">51.3%</td><td class="num">12.7%</td><td class="num">−38.6</td><td>2025-03</td><td class="num">1,097</td><td class="num">42.8%</td><td class="num">12.2%</td><td class="num">−30.6</td></tr>
+        <tr><td>2026-05</td><td class="num">3,989</td><td class="num">50.7%</td><td class="num">12.1%</td><td class="num">−38.6</td><td>2025-11</td><td class="num">1,842</td><td class="num">41.6%</td><td class="num">11.9%</td><td class="num"><b style="color:var(--teal)">−29.7</b></td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      在样本量最充足的 2026 年内（月均 3,800–9,200 条），净指数的年内走向为：<b>1 月 −34.7 → 2 月 −40.2 → 3 月 −41.9（年内最低）→ 4 月 −35.5（年内最高）→ 5 月 −38.6 → 6 月 −38.5 → 7 月 −39.0 → 8 月 −40.3 → 9 月 −38.4</b>。3 月与 8 月是两个相对低点，1 月与 4 月相对较高。<br>
+      由于样本跨年度构成不完全一致（各月话题热度不同），此处<b>只作为节律线索记录，不宜直接解读为季节性因果</b>。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.2 月度 × 分情绪占比<small>2025-01 至 2026-10 合并同月；单位 %，加粗为该情绪的年内最高月</small></h3>
+    <table>
+      <thead><tr><th>月份</th><th>样本</th><th>婚恋家庭</th><th>学业职场</th><th>孤独疏离</th><th>经济焦虑</th><th>治愈向上</th><th>抑郁低落</th></tr></thead>
+      <tbody>
+        <tr><td>1 月</td><td class="num">3,511</td><td class="num">4.8</td><td class="num">4.0</td><td class="num">3.3</td><td class="num">3.8</td><td class="num">9.0</td><td class="num">18.7</td></tr>
+        <tr><td>2 月</td><td class="num">4,439</td><td class="num"><b>7.1</b></td><td class="num">5.9</td><td class="num">2.7</td><td class="num">4.9</td><td class="num">8.8</td><td class="num">20.0</td></tr>
+        <tr><td>3 月</td><td class="num">4,875</td><td class="num">3.6</td><td class="num"><b>7.1</b></td><td class="num">4.0</td><td class="num">4.9</td><td class="num">9.1</td><td class="num">18.3</td></tr>
+        <tr><td>4 月</td><td class="num">4,776</td><td class="num">4.5</td><td class="num">6.8</td><td class="num">3.0</td><td class="num">4.6</td><td class="num">9.3</td><td class="num">18.7</td></tr>
+        <tr><td>5 月</td><td class="num">5,071</td><td class="num">3.7</td><td class="num">5.0</td><td class="num">3.9</td><td class="num">4.6</td><td class="num">9.2</td><td class="num"><b>21.8</b></td></tr>
+        <tr><td>6 月</td><td class="num">5,612</td><td class="num">4.4</td><td class="num">5.6</td><td class="num">4.0</td><td class="num">4.4</td><td class="num">8.9</td><td class="num">16.5</td></tr>
+        <tr><td>7 月</td><td class="num">8,197</td><td class="num">3.6</td><td class="num">6.0</td><td class="num"><b>5.2</b></td><td class="num">4.6</td><td class="num">8.4</td><td class="num">17.4</td></tr>
+        <tr><td>8 月</td><td class="num">10,506</td><td class="num">4.0</td><td class="num">5.8</td><td class="num">4.6</td><td class="num">5.3</td><td class="num">8.0</td><td class="num">18.9</td></tr>
+        <tr><td>9 月</td><td class="num">11,148</td><td class="num">5.0</td><td class="num"><b>7.2</b></td><td class="num">2.8</td><td class="num">4.2</td><td class="num">7.6</td><td class="num">18.4</td></tr>
+        <tr><td>10 月</td><td class="num">10,712</td><td class="num">2.9</td><td class="num">5.4</td><td class="num">3.7</td><td class="num">4.8</td><td class="num">7.2</td><td class="num">19.9</td></tr>
+        <tr><td>11 月</td><td class="num">1,842</td><td class="num">1.6</td><td class="num">6.6</td><td class="num">2.4</td><td class="num">1.4</td><td class="num">9.4</td><td class="num">21.6</td></tr>
+        <tr><td>12 月</td><td class="num">2,041</td><td class="num">4.9</td><td class="num">4.1</td><td class="num">3.4</td><td class="num"><b>6.0</b></td><td class="num"><b>9.6</b></td><td class="num">18.3</td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      各类情绪的月度高点彼此错开，呈现一定的节点性：<b>婚恋家庭在 2 月（7.1%）达到全年最高</b>，10 月最低（2.9%）；<b>学业职场在 9 月（7.2%）与 3 月（7.1%）为双高点</b>，1 月最低（4.0%）；<b>孤独疏离在 7 月（5.2%）最高</b>，9 月最低（2.8%）；<b>经济焦虑与治愈向上同时出现在 12 月（6.0% / 9.6%）的年内高点</b>。<br>
+      这些高点与学年周期、返乡周期的位置大致对应，但由于月度样本的话题构成本身存在差异（不同月份的采集视频不同），此处仅记录分布形态，需配合更长时间序列才能判断是否为稳定节律。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 存量属性 ===== -->
+<section>
+  <div class="sh"><span class="no">4</span><h2>存量视角：情绪的四个可观测属性</h2></div>
+  <p class="sd">把情绪视作一种存量（而非一次性的消费反应），可以用四个属性来描述它的状态。下文每一条都对应一个可直接计算的量。</p>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:110px">属性</th><th style="width:230px">定义与算法</th><th>本数据中的取值与依据</th></tr></thead>
+      <tbody>
+        <tr><td><b>储量</b></td><td>正向修复类情绪在全部情绪表达中的占比，与负向占比之差＝情绪净指数</td><td>修复类（治愈向上+自我成长）占 10.8%，负向 9 类占 48.5%，<b>净指数 −37.7</b>。该值在日型、星期、季度之间波动均小于 3 个百分点（见第 1 节与季度值 −37.5 ~ −39.1），是一个<b>较为稳定的存量读数</b>。</td></tr>
+        <tr><td><b>品位</b></td><td>单位内容触达所引发的表达强度，用平均点赞与评论率近似</td><td>孤独疏离：内容仅 105 条（倒数第三），平均点赞 <b>38.0 万（全类第一）</b>、平均评论 22,968（全类第一）。学业职场则相反：内容 256 条（第 2），平均点赞 17.3 万、平均评论 8,747。<b>同样是"一类情绪"，单位内容唤起的表达量可差 2 倍以上。</b></td></tr>
+        <tr><td><b>状态</b></td><td>情绪在复合标签中的伴生关系，反映其处于流动、固化或沉寂</td><td>焦虑的次情绪 20.2% 为内耗、16.3% 为抑郁低落——<b>伴生关系稳定</b>；治愈向上 20.4% 的次情绪为自我成长；压力疲惫 8.1% 伴生躺平摆烂。<b>"焦虑—内耗"是六类中最强的一对复合关系。</b></td></tr>
+        <tr><td><b>再生</b></td><td>直接关联到后续行为决策（尤其是家庭形成与职业选择）的情绪类目</td><td>婚恋家庭类 76.4% 的成因为自身议题（催婚/相亲/彩礼/父母），且复合率在六类中最低——它<b>不外溢为其他情绪，指向相对明确</b>；该类占比在 2 月达年内高点 7.1%。</td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      四个属性给出的读数并不一致：储量稳定且偏低、品位分布不均、状态存在稳定伴生结构、再生环节集中在特定类目。这提示<b>用单一总量指标描述"年轻人情绪"会损失较多结构信息</b>，分属性观察比看净指数本身更有分辨力。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5 空间 ===== -->
+<section>
+  <div class="sh"><span class="no">5</span><h2>空间维度：省际分布的离散度</h2></div>
+  <p class="sd">评论 IP 属地 TOP20 省，样本 1,788–11,430 条。</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>省 / 自治区 / 直辖市</th><th>评论数</th><th>负向占比</th><th>治愈+成长</th><th>情绪净指数</th><th>相对全国</th></tr></thead>
+      <tbody>
+        <tr><td>江苏</td><td class="num">5,550</td><td class="num">50.6%</td><td class="num">9.7%</td><td class="num">−40.9</td><td class="num up">−3.2</td></tr>
+        <tr><td>浙江</td><td class="num">5,113</td><td class="num">50.4%</td><td class="num">9.9%</td><td class="num">−40.5</td><td class="num up">−2.8</td></tr>
+        <tr><td>广西</td><td class="num">2,896</td><td class="num">49.6%</td><td class="num">9.5%</td><td class="num">−40.1</td><td class="num up">−2.4</td></tr>
+        <tr><td>广东</td><td class="num">11,430</td><td class="num">50.2%</td><td class="num">10.6%</td><td class="num">−39.6</td><td class="num up">−1.9</td></tr>
+        <tr><td>湖北</td><td class="num">3,038</td><td class="num">49.9%</td><td class="num">10.7%</td><td class="num">−39.2</td><td class="num">−1.5</td></tr>
+        <tr><td><b>全国基准</b></td><td class="num">84,429</td><td class="num">48.5%</td><td class="num">10.8%</td><td class="num"><b>−37.7</b></td><td class="num dim">—</td></tr>
+        <tr><td>陕西</td><td class="num">2,312</td><td class="num">47.6%</td><td class="num">12.0%</td><td class="num">−35.6</td><td class="num dn">+2.1</td></tr>
+        <tr><td>辽宁</td><td class="num">2,031</td><td class="num">45.8%</td><td class="num">10.4%</td><td class="num">−35.4</td><td class="num dn">+2.3</td></tr>
+        <tr><td>江西</td><td class="num">2,431</td><td class="num">47.1%</td><td class="num">12.1%</td><td class="num">−35.0</td><td class="num dn">+2.7</td></tr>
+        <tr><td>上海</td><td class="num">1,971</td><td class="num">46.0%</td><td class="num">12.0%</td><td class="num"><b>−34.0</b></td><td class="num dn"><b>+3.7</b></td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <span class="lb">观测</span>
+      TOP20 省的净指数落在 <b>−34.0 ~ −40.9</b> 区间，极差 6.9 个百分点，标准差意义上的离散度不高——<b>多数省份围绕全国基准小幅波动</b>。<br>
+      排序上，江苏、浙江、广东三省位于负向一侧，上海位于另一侧；这与按经济发展水平排序的预期方向并不一致。由于 IP 属地反映的是评论者所在地而非常住人口结构，且各省样本的话题构成不同，<b>此处仅记录分布形态</b>，省际差异的成因需要更严格的样本控制才能讨论。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 可跟踪的量 ===== -->
+<section>
+  <div class="sh"><span class="no">6</span><h2>可连续跟踪的四个量</h2></div>
+  <p class="sd">上述分属性观察若能固化为指标，可以在不增加采集成本的前提下形成时间序列。下列四项均可用现有数据结构按月复算。</p>
+  <div class="card">
+    <div class="kpi">
+      <div class="k"><div class="n" style="color:#c92a2a">−37.7</div><div class="t"><b>情绪净指数</b>　修复类占比 − 负向占比。跨日型、星期、季度波动均小于 3pp，适合作为趋势基线</div></div>
+      <div class="k"><div class="n" style="color:#c92a2a">+5.8pp</div><div class="t"><b>夜间—白天差</b>　深夜带（22–6 时）负向 50.2% 与其余时段 44.4% 之差。可按日型分别复算</div></div>
+      <div class="k"><div class="n" style="color:#c92a2a">+13.2pp</div><div class="t"><b>支持类供需差</b>　评论侧解法需求结构与内容侧供给结构之差（寻求支持类）</div></div>
+      <div class="k"><div class="n" style="color:#c92a2a">第4 / 第11</div><div class="t"><b>热度—供给位次差</b>　以经济焦虑为例：评论热度第 4（4.7%），内容供给第 11（4.6%）</div></div>
+    </div>
+    <div class="ins">
+      <h4>关于第三、四项的一点说明</h4>
+      <ul>
+        <li><b>评论与内容是两种不同性质的语料。</b>内容经过选题与算法筛选，评论更接近自发表达。当某类议题在两者中的位次拉开（如经济焦虑相差 7 位），通常意味着<b>该议题的自发讨论强度高于其内容化程度</b>——这类议题在只看内容的分析里容易被低估。</li>
+        <li><b>支持类供需差的含义</b>是把评论侧表达出的应对取向，与内容侧实际提供的取向做结构对照。评论侧"抱抱/陪伴/倾诉"类表达明显高于内容侧对应供给（+13.2pp），这一差额在现有数据下可解释的部分包括：陪伴型内容较难规模化生产、且不属于高互动品类。具体机制需另行验证。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 待验证 ===== -->
+<section>
+  <div class="sh"><span class="no">7</span><h2>由本次观测引出的待验证问题</h2></div>
+  <p class="sd">以下均为现有数据无法证实、但方向较为明确的后续研究方向。</p>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:40px">#</th><th style="width:250px">待验证问题</th><th>现有线索</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>假期效应的方向由什么决定</b></td><td>五一（−29.7）与端午（−39.8）同为假期而方向相反：前者治愈+4.9、焦虑−1.7；后者焦虑+4.1、孤独+1.6。团聚属性、假期长度、是否邻近考试周期，三者中哪一个起主导作用，需要更多假期样本与对照设计。</td></tr>
+        <tr><td>2</td><td><b>清晨高值区的两种机制能否分离</b></td><td>工作日峰值在 05–06 时（57.7% / 52.5%），节假日在 04 时与 06 时（60.8% / 62.7%），形态不同。前者可能与次日安排相关，后者可能与入睡时间相关。需个体层面的作息数据。</td></tr>
+        <tr><td>3</td><td><b>"焦虑—内耗"复合结构的稳定性</b></td><td>焦虑的次情绪 20.2% 为内耗，是六类中最强的复合对。这一结构在不同年份、不同话题下是否稳定，可用分年复算验证。</td></tr>
+        <tr><td>4</td><td><b>婚恋家庭类的时段例外</b></td><td>该情绪在 12 时的相对强度 +1.4，与其他情绪的深夜集中形态不同；且 2 月占比达年内高点 7.1%。时段与月份的双重例外是否指向特定的表达场景，值得单独取样。</td></tr>
+        <tr><td>5</td><td><b>省际差异的可比性</b></td><td>上海（−34.0）与江苏（−40.9）相差 6.9pp，方向与经济发展水平排序不一致。需要控制各省的话题构成与样本结构后才能判断差异是否真实。</td></tr>
+        <tr><td>6</td><td><b>品位差异的可重复性</b></td><td>孤独疏离以 105 条内容获得全类最高的平均点赞与平均评论。若该现象在扩大样本后仍成立，则"低供给—高响应"类情绪值得单独建类观察。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  数据底座：84,429 条评论 / 2,256 条视频（采集快照 2026-10-15，评论时间跨度 2023-11 至 2026-10）｜情绪口径：负向 9 类与修复 2 类均沿用原表 00_说明 的定义；情绪净指数为本文构造量｜所有分时段、分地域结果为单时点横截面，不构成时间序列；话题构成在各分组间不完全一致，组间比较已尽量避免，仍需谨慎解读｜生成于 2026-10-18
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,24 +1,24 @@
 # jiniyu · 机器学习项目合集
 
-> **统一维护入口**：本仓库收拢了 13 个项目——原有的 6 个数据挖掘实验，以及另外 12 个项目的文档与依赖清单（按 `projects/<项目名>/` 存放）。
-> 两个重点建模项目保持独立仓库：[review-helpfulness-modeling](https://github.com/jiniyu/review-helpfulness-modeling)、[metro-passenger-flow-forecast](https://github.com/jiniyu/metro-passenger-flow-forecast)。
-> 全部 15 个仓库的分类索引见 [PORTFOLIO.md](PORTFOLIO.md)。
+这个仓库是全部机器学习项目的统一入口。原有 6 个数据挖掘实验的代码、数据与报告在这里，另外 11 个建模与分析项目的完整源码收在 `projects/<项目名>/` 下，对应独立仓库已归档，原链接和提交历史仍可访问。3 个 Skill 保持独立仓库维护，`projects/` 下仅保留 README 索引。分类索引见 [PORTFOLIO.md](PORTFOLIO.md)。
 
 ## 目录结构
 
 ```
-├── src/<实验>/                # 原有 6 个数据挖掘实验（完整代码 + 数据 + 文档）
-├── projects/<项目名>/         # 收拢进来的 12 个项目（README + requirements；完整源码见各原仓库）
+├── src/<实验>/                # 原有 6 个数据挖掘实验（代码 + 数据 + 文档）
+├── projects/<项目名>/         # 11 个建模项目的完整源码 + README + 依赖清单，以及 3 个 Skill 的 README 索引
 ├── data/sample/<实验>/         # 原有实验配套数据
 ├── docs/<实验>/                # 原有实验报告内容
 ├── results/<实验>/             # 原有实验预生成结果
 └── requirements.txt            # 原有 6 个实验的依赖
 ```
 
-## 收拢的项目（projects/）
+## 收录的项目（projects/）
 
 | 项目 | 说明 | 原仓库 |
 |---|---|---|
+| [review-helpfulness-modeling](projects/review-helpfulness-modeling/README.md) | 网络评论有用性预测：分层相对标签、泄漏对照、消融与稳健性分析 | [GitHub](https://github.com/jiniyu/review-helpfulness-modeling) |
+| [metro-passenger-flow-forecast](projects/metro-passenger-flow-forecast/README.md) | 城市轨道交通客流分析与预测：STL、MAD 异常识别、节假日分段 | [GitHub](https://github.com/jiniyu/metro-passenger-flow-forecast) |
 | [loan-default-prediction](projects/loan-default-prediction/README.md) | 贷款违约预测：四模型 + SHAP + 阈值/ROC-KS | [GitHub](https://github.com/jiniyu/loan-default-prediction) |
 | [telco-churn-prediction](projects/telco-churn-prediction/README.md) | 电信客户流失：CRISP-DM 全流程 | [GitHub](https://github.com/jiniyu/telco-churn-prediction) |
 | [user-segmentation-lab](projects/user-segmentation-lab/README.md) | 用户行为分群：KMeans 画像 | [GitHub](https://github.com/jiniyu/user-segmentation-lab) |
@@ -32,7 +32,7 @@
 | [deckkit-slides](projects/deckkit-slides/README.md) | 参数化学术汇报版式内核 | [GitHub](https://github.com/jiniyu/deckkit-slides) |
 | [leakage-audit](projects/leakage-audit/README.md) | 时间/分组泄漏审计器 | [GitHub](https://github.com/jiniyu/leakage-audit) |
 
-> `projects/<项目名>/` 下保留完整 README 与 `requirements.txt`（含复现说明、字段表、运行命令）；完整源码、图表与数据集仍在各自原仓库，点「原仓库」即可获取，避免 80+ MB 数据重复入库。
+> 前 11 个项目的 `projects/<项目名>/` 下是原仓库的完整源码、README 与依赖清单，可在本仓库内直接查看和复现，对应原仓库已归档并只读，提交历史与链接保留。最后 3 个 Skill 仍在独立仓库维护，本目录只存 README 索引。部分原始数据集受提供方权利限制不入库，说明见各项目 README。
 
 ---
 

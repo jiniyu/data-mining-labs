@@ -1,0 +1,6 @@
+﻿user_id,age,gender,city_level,device_type,read_beauty,read_tech,read_game,read_food,read_sport,total_read_time,active_days,like_rate,comment_rate,share_rate,night_active,predicted_label,confidence
+U10001,24,1,0,0,120,5,10,45,20,520,25,0.28,0.12,0.18,1,Beauty,0.9998351711039625
+U10002,32,0,1,1,5,150,80,30,40,1250,28,0.15,0.2,0.22,0,Tech,1.0
+U10003,21,0,2,0,8,30,200,60,15,1200,20,0.22,0.25,0.15,1,Game,0.9999297902364277
+U10004,30,1,1,0,60,8,5,130,25,620,27,0.32,0.14,0.25,0,Food,0.999506206071482
+U10005,35,0,0,1,3,25,50,70,180,1100,22,0.18,0.18,0.12,0,Sports,1.0
